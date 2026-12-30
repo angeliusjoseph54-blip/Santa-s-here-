@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 💌</title>
+  <style>
+    :root {
+      --bg: #2b0912;
+      --paper: #f6efe6;
+      --ink: #2a1d1c;
+      --accent: #7a1426;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #14070b;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      padding: 16px;
+    }
+    .phone {
+      width: 100%;
+      max-width: 420px;
+      height: 760px;
+      max-height: 92vh;
+      background: var(--bg);
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0,0,0,.6);
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      color: #fff;
+      background: rgba(0,0,0,.35);
+      font-size: 14px;
+    }
+    .slides {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 22px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      overflow-y: auto;
+    }
+    .slide.active { display: flex; }
+
+    /* Page 1: Envelope */
+    .envelope-btn {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(160deg, #8e182d, #560b19);
+      border: 0;
+      border-radius: 16px;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(0,0,0,.45);
+      position: relative;
+    }
+    .seal {
+      display: inline-grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #c9974c;
+      color: #3d1e06;
+      font-size: 22px;
+      margin-top: 12px;
+    }
+
+    /* Page 2: Letter */
+    .paper {
+      width: 100%;
+      background: var(--paper);
+      border-radius: 14px;
+      padding: 22px 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.35);
+      text-align: center;
+      line-height: 1.7;
+    }
+    .paper h2 { margin: 0 0 10px; color: var(--accent); }
+
+    /* Page 3: Filmstrip */
+    .scrap-row {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      align-items: stretch;
+    }
+    .film {
+      width: 54%;
+      background: #111;
+      padding: 12px 10px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .film img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #333;
+    }
+    .note {
+      flex: 1;
+      background: var(--paper);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Page 4: Song Card */
+    .music-card {
+      width: 100%;
+      background: #6c1222;
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0,0,0,.4);
+    }
+    .music-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: #333;
+    }
+    .song-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #fff;
+      color: #6c1222;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Page 5: Road Quote */
+    .road-page {
+      background: var(--paper);
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .road {
+      height: 140px;
+      border-radius: 999px;
+      border: 26px solid #444;
+      border-left-color: transparent;
+      position: relative;
+    }
+    .road::after {
+      content: "";
+      position: absolute;
+      inset: -13px;
+      border-radius: 999px;
+      border: 3px dashed #fff;
+      border-left-color: transparent;
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      padding: 12px 16px 18px;
+      background: rgba(0,0,0,.35);
+    }
+    .nav button {
+      flex: 1;
+      padding: 12px;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      color: var(--bg);
+    }
+    .nav button:disabled { opacity: .4; cursor: default; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="topbar">
+      <span>Happy New Year 💌</span>
+      <span id="counter">1 / 5</span>
+    </div>
+
+    <div class="slides">
+      <!-- 1. Envelope -->
+      <section class="slide active">
+        <button class="envelope-btn" onclick="goTo(1)">
+          Open it
+          <div><span class="seal">✦</span></div>
+        </button>
+      </section>
+
+      <!-- 2. Letter -->
+      <section class="slide">
+        <div class="paper">
+          <h2>HAPPY NEW YEAR</h2>
+          <p>
+            اكتب هنا رسالة التهنئة بتاعتك ✨<br />
+            أتمنى لك سنة مليانة فرح ونجاح ولحظات حلوة ما تتنسيش.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Filmstrip + Note -->
+      <section class="slide">
+        <div class="scrap-row">
+          <div class="film">
+            <!-- غيّر أسماء الصور لصورك في نفس المستودع -->
+            <img src="photo1.jpg" alt="صورة 1" />
+            <img src="photo2.jpg" alt="صورة 2" />
+            <img src="photo3.jpg" alt="صورة 3" />
+          </div>
+          <div class="note">
+            <strong>Favorite person</strong>
+            <p>اكتب هنا ملاحظة قصيرة أو ذكرى بينكم 🍒</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Music Card -->
+      <section class="slide">
+        <div class="music-card">
+          <p style="margin:0 0 10px;font-size:12px;letter-spacing:1px;">CLICK HERE TO LISTEN TO OUR SONG</p>
+          <img src="cover.jpg" alt="غلاف الأغنية" />
+          <!-- غيّر رابط الأغنية للي تحبه -->
+          <a class="song-link" href="https://youtu.be/KhqNTjbQ71A" target="_blank" rel="noopener">
+            ▶ فتح الأغنية
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. Road Quote -->
+      <section class="slide">
+        <div class="road-page">
+          <div class="road"></div>
+          <p style="font-size:20px;font-weight:700;margin:0;">
+            Do you have a map? Because I keep getting lost in your eyes.
+          </p>
+          <div style="font-size:24px;">🤎</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="nav">
+      <button id="prevBtn" onclick="goTo(current - 1)">السابق</button>
+      <button id="nextBtn" onclick="goTo(current + 1)">التالي</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let current = 0;
+
+    function goTo(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+    }
+    goTo(0);
+  </script>
+</body>
+</html>
