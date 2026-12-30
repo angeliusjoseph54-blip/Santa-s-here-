@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,7 +18,7 @@
       background: #14070b;
       display: grid;
       place-items: center;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: "Georgia", "Times New Roman", serif;
       color: var(--ink);
       padding: 16px;
     }
@@ -43,6 +43,7 @@
       color: #fff;
       background: rgba(0,0,0,.35);
       font-size: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
     }
     .slides {
       flex: 1;
@@ -71,8 +72,8 @@
       border: 0;
       border-radius: 16px;
       color: #fff;
-      font-size: 24px;
-      font-weight: 700;
+      font-size: 28px;
+      font-style: italic;
       cursor: pointer;
       box-shadow: 0 14px 30px rgba(0,0,0,.45);
     }
@@ -85,7 +86,8 @@
       background: #c9974c;
       color: #3d1e06;
       font-size: 22px;
-      margin-top: 12px;
+      margin-top: 14px;
+      font-style: normal;
     }
 
     /* Page 2: Letter */
@@ -93,12 +95,16 @@
       width: 100%;
       background: var(--paper);
       border-radius: 14px;
-      padding: 22px 18px;
+      padding: 24px 20px;
       box-shadow: 0 10px 25px rgba(0,0,0,.35);
       text-align: center;
-      line-height: 1.7;
+      line-height: 1.75;
     }
-    .paper h2 { margin: 0 0 10px; color: var(--accent); }
+    .paper h2 {
+      margin: 0 0 12px;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
 
     /* Page 3: Filmstrip */
     .scrap-row {
@@ -130,7 +136,7 @@
       border-radius: 10px;
       padding: 14px;
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     /* Page 4: Song Card */
@@ -155,13 +161,14 @@
     .song-link {
       display: inline-block;
       margin-top: 8px;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       background: #fff;
       color: #6c1222;
       text-decoration: none;
       font-weight: 700;
       font-size: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
     }
 
     /* Page 5: Road Quote */
@@ -197,6 +204,7 @@
       gap: 10px;
       padding: 12px 16px 18px;
       background: rgba(0,0,0,.35);
+      font-family: system-ui, -apple-system, sans-serif;
     }
     .nav button {
       flex: 1;
@@ -231,9 +239,10 @@
       <section class="slide">
         <div class="paper">
           <h2>HAPPY NEW YEAR</h2>
-          <p>
-            كل سنة وإنت طيب وبخير يا صديقي ✨<br />
-            سنة جديدة مليانة ضحك، نجاح، وذكريات حلوة ما تتنسيش.
+          <p id="letterText">
+            Another year passed, and somehow you are still my favorite part of every single day.
+            Thank you for every laugh, every late talk, and for making life feel softer.
+            Here is to a new year full of warmth, peace, and us. 🤎
           </p>
         </div>
       </section>
@@ -242,13 +251,13 @@
       <section class="slide">
         <div class="scrap-row">
           <div class="film">
-            <img src="photo1.jpg" alt="صورة 1" />
-            <img src="photo2.jpg" alt="صورة 2" />
-            <img src="photo3.webp" alt="صورة 3" />
+            <img id="photo1" alt="Photo 1" />
+            <img id="photo2" alt="Photo 2" />
+            <img id="photo3" alt="Photo 3" />
           </div>
           <div class="note">
             <strong>Favorite person</strong>
-            <p>أحلى لحظات السنة كانت معاكم 🍒</p>
+            <p id="noteText">Every frame with you feels like home. 🍒</p>
           </div>
         </div>
       </section>
@@ -257,9 +266,9 @@
       <section class="slide">
         <div class="music-card">
           <p style="margin:0 0 10px;font-size:12px;letter-spacing:1px;">CLICK HERE TO LISTEN TO OUR SONG</p>
-          <img src="cover.jpg" alt="غلاف الأغنية" />
-          <a class="song-link" href="https://youtu.be/KhqNTjbQ71A" target="_blank" rel="noopener">
-            ▶ فتح الأغنية
+          <img id="coverImg" alt="Song Cover" />
+          <a id="songLink" class="song-link" target="_blank" rel="noopener">
+            ▶ Listen to our song
           </a>
         </div>
       </section>
@@ -268,7 +277,7 @@
       <section class="slide">
         <div class="road-page">
           <div class="road"></div>
-          <p style="font-size:20px;font-weight:700;margin:0;">
+          <p id="quoteText" style="font-size:20px;font-weight:700;margin:0;">
             Do you have a map? Because I keep getting lost in your eyes.
           </p>
           <div style="font-size:24px;">🤎</div>
@@ -277,23 +286,37 @@
     </div>
 
     <div class="nav">
-      <button id="prevBtn" onclick="goTo(current - 1)">السابق</button>
-      <button id="nextBtn" onclick="goTo(current + 1)">التالي</button>
+      <button id="prevBtn" onclick="goTo(current - 1)">Back</button>
+      <button id="nextBtn" onclick="goTo(current + 1)">Next</button>
     </div>
   </div>
 
   <script>
-    const slides = [...document.querySelectorAll('.slide')];
-    const counter = document.getElementById('counter');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
+    const CONFIG = {
+      photo1: "PASTE_PHOTO_1_LINK_HERE",
+      photo2: "PASTE_PHOTO_2_LINK_HERE",
+      photo3: "PASTE_PHOTO_3_LINK_HERE",
+      cover:  "PASTE_COVER_LINK_HERE",
+      songUrl: "https://youtu.be/KhqNTjbQ71A"
+    };
+
+    document.getElementById("photo1").src = CONFIG.photo1;
+    document.getElementById("photo2").src = CONFIG.photo2;
+    document.getElementById("photo3").src = CONFIG.photo3;
+    document.getElementById("coverImg").src = CONFIG.cover;
+    document.getElementById("songLink").href = CONFIG.songUrl;
+
+    const slides = [...document.querySelectorAll(".slide")];
+    const counter = document.getElementById("counter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
     let current = 0;
 
     function goTo(index) {
       if (index < 0 || index >= slides.length) return;
-      slides[current].classList.remove('active');
+      slides[current].classList.remove("active");
       current = index;
-      slides[current].classList.add('active');
+      slides[current].classList.add("active");
       counter.textContent = `${current + 1} / ${slides.length}`;
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === slides.length - 1;
