@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy New Year ❤️</title>
   <meta property="og:title" content="Happy New Year ❤️" />
-  <meta property="og:description" content="ذكرياتنا وأغنيتنا في صفحة واحدة" />
+  <meta property="og:description" content="Every photo gets its own page, and every page holds a piece of my heart." />
   <style>
     :root {
       --bg: #1d0d13;
@@ -33,7 +33,7 @@
       box-shadow: 0 20px 60px rgba(0,0,0,.45);
     }
 
-    /* طبقة الورد المتحرك */
+    /* Falling petals layer */
     #petals-layer {
       position: fixed;
       top: 0;
@@ -75,7 +75,7 @@
       }
     }
 
-    /* شريط المرحلة الحالي */
+    /* Stage pill */
     .stage-pill {
       position: sticky;
       top: 12px;
@@ -94,14 +94,22 @@
 
     .hero {
       text-align: center;
-      padding: 54px 20px 42px;
+      padding: 54px 22px 42px;
       background: linear-gradient(180deg, #3b111d 0%, var(--card) 100%);
       color: #fff;
       position: relative;
       z-index: 10;
     }
-    .hero h1 { font-size: 32px; margin-bottom: 10px; }
-    .hero p { color: #f6e7ec; font-size: 15px; line-height: 1.7; }
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #f6dbe3;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .hero h1 { font-size: 33px; margin-bottom: 10px; }
+    .hero p { color: #f6e7ec; font-size: 15px; line-height: 1.65; }
 
     .page, .media-box, .final-note {
       position: relative;
@@ -130,7 +138,7 @@
     }
     .caption {
       font-size: 15px;
-      line-height: 1.75;
+      line-height: 1.7;
       color: var(--ink);
     }
 
@@ -166,36 +174,38 @@
 
   <main class="phone">
     <header class="hero">
-      <div class="stage-pill" id="stage-pill">🌹 المرحلة 1 — ورد أحمر</div>
+      <div class="stage-pill" id="stage-pill">🌹 Stage 1 — Red Roses</div>
+      <div class="kicker">PRIVATE KEEPSAKE</div>
       <h1>Happy New Year</h1>
-      <p>انزل لتحت وقلّب ذكرياتنا صفحة ورا صفحة</p>
+      <p>Every photo gets its own page, and every page holds a piece of my heart.</p>
     </header>
 
     <section id="pages"></section>
 
     <section class="media-box" data-stage="white">
-      <div class="page-num">صفحة الأغنية</div>
+      <div class="page-num">Music Page</div>
       <h2>Perfect — Ed Sheeran</h2>
-      <p class="caption">كل لحظة معاكي بتحسّسني إن الدنيا أجمل ❤️</p>
-      <a class="btn" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener">تشغيل على YouTube ▶</a>
+      <p class="caption">Every moment with you feels like home ❤️</p>
+      <a class="btn" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener">Play on YouTube ▶</a>
     </section>
 
     <section class="final-note" data-stage="white">
-      <div class="page-num">الرسالة الأخيرة</div>
-      <p class="caption">كل سنة وإنت طيب يا أغلى الناس، ويا رب السنة الجديدة تكون كلها فرح وراحة بال.</p>
+      <div class="page-num">Closing Note</div>
+      <p class="caption">Happy New Year to my favorite person. Here’s to another year of memories together.</p>
     </section>
   </main>
 
   <script>
     const photos = [
-      { stage: "red",    text: "ذكرى 1 — بداية حكايتنا", src: "PHOTO_1" },
-      { stage: "red",    text: "ذكرى 2 — لحظة ما تتنسيش", src: "PHOTO_2" },
-      { stage: "red",    text: "ذكرى 3 — ضحكة من القلب", src: "PHOTO_3" },
-      { stage: "yellow", text: "ذكرى 4 — أيام كلها نور", src: "PHOTO_4" },
-      { stage: "yellow", text: "ذكرى 5 — تفاصيل صغيرة", src: "PHOTO_5" },
-      { stage: "yellow", text: "ذكرى 6 — أحلى مشوار", src: "PHOTO_6" },
-      { stage: "white",  text: "ذكرى 7 — هدوء وأمان", src: "PHOTO_7" },
-      { stage: "white",  text: "ذكرى 8 — مكملين سوا", src: "PHOTO_8" }
+      { stage: "red",    text: "Memory 01 — Where it all started",     src: "https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" },
+      { stage: "red",    text: "Memory 02 — Unforgettable moments",   src: "https://i.ibb.co/20JPmcVt/file-00000000e5d89210ba41f11abab79486.png" },
+      { stage: "red",    text: "Memory 03 — Your favorite smile",      src: "https://i.ibb.co/TMKfsvxR/file-00000000ae409210895362066ff226ac.png" },
+      { stage: "yellow", text: "Memory 04 — Golden days together",    src: "https://i.ibb.co/gZ3wHN78/IMG-20261027-WA0068.jpg" },
+      { stage: "yellow", text: "Memory 05 — Little things that stay", src: "https://i.ibb.co/tTy8FS7j/Snapchat-2012574190.jpg" },
+      { stage: "yellow", text: "Memory 06 — Best adventure yet",      src: "https://i.ibb.co/0pQCj8zp/file-00000000b2c09210a6ed4b28406ec541.png" },
+      { stage: "white",  text: "Memory 07 — Calm & closeness",        src: "https://i.ibb.co/Z61MQk09/Snapchat-1032778956.jpg" },
+      { stage: "white",  text: "Memory 08 — Still my favorite view",  src: "https://i.ibb.co/rKNDhPC8/Snapchat-1949011620.jpg" },
+      { stage: "white",  text: "Memory 09 — Into the new year",       src: "https://i.ibb.co/0Vn2hmSd/Snapchat-1702303352.jpg" }
     ];
 
     const pagesContainer = document.getElementById("pages");
@@ -204,7 +214,7 @@
       article.className = "page";
       article.dataset.stage = p.stage;
       article.innerHTML = `
-        <div class="page-num">صفحة ${i + 1} من 8</div>
+        <div class="page-num">Page ${i + 1} of ${photos.length}</div>
         <img src="${p.src}" alt="${p.text}" loading="lazy" />
         <p class="caption">${p.text}</p>
       `;
@@ -221,7 +231,7 @@
     const stageConfig = {
       red: {
         emoji: "🌹",
-        label: "المرحلة 1 — ورد أحمر",
+        label: "Stage 1 — Red Roses",
         svg: roseSvg("#c9184a", "#7f1d2d"),
         duration: 6400,
         interval: 380,
@@ -231,7 +241,7 @@
       },
       yellow: {
         emoji: "🌼",
-        label: "المرحلة 2 — ورد أصفر",
+        label: "Stage 2 — Yellow Roses",
         svg: roseSvg("#f4b400", "#a66b00"),
         duration: 5000,
         interval: 310,
@@ -241,7 +251,7 @@
       },
       white: {
         emoji: "🤍",
-        label: "المرحلة 3 — ورد أبيض",
+        label: "Stage 3 — White Roses",
         svg: roseSvg("#fffdf9", "#c8b8be"),
         duration: 8200,
         interval: 520,
