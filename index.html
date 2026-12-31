@@ -1,322 +1,259 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year 💌</title>
-  <style>
-    :root {
-      --bg: #2b0912;
-      --paper: #f6efe6;
-      --ink: #2a1d1c;
-      --accent: #7a1426;
-    }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background: #14070b;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: Georgia, "Times New Roman", serif;
-      color: var(--ink);
-    }
-    .phone {
-      width: 100%;
-      max-width: 420px;
-      min-height: 100vh;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    @media (min-width: 520px) {
-      .phone {
-        min-height: 740px;
-        height: 90vh;
-        border-radius: 28px;
-        box-shadow: 0 24px 60px rgba(0,0,0,.6);
-      }
-    }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      color: #fff;
-      background: rgba(0,0,0,.35);
-      font-size: 14px;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    .slides {
-      flex: 1;
-      display: flex;
-      position: relative;
-      overflow: hidden;
-    }
-    .slide {
-      display: none;
-      width: 100%;
-      height: 100%;
-      padding: 20px;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-      overflow-y: auto;
-    }
-    .slide.active { display: flex; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aliyah's Love Museum ❤️</title>
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 
-    .envelope-btn {
-      width: 100%;
-      max-width: 320px;
-      aspect-ratio: 4 / 3;
-      background: linear-gradient(160deg, #8e182d, #560b19);
-      border: 0;
-      border-radius: 16px;
-      color: #fff;
-      font-size: 28px;
-      font-style: italic;
-      cursor: pointer;
-      box-shadow: 0 14px 30px rgba(0,0,0,.45);
-    }
-    .seal {
-      display: inline-grid;
-      place-items: center;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #c9974c;
-      color: #3d1e06;
-      font-size: 22px;
-      margin-top: 14px;
-      font-style: normal;
-    }
-    .paper {
-      width: 100%;
-      background: var(--paper);
-      border-radius: 14px;
-      padding: 24px 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,.35);
-      text-align: center;
-      line-height: 1.75;
-    }
-    .paper h2 { margin: 0 0 12px; color: var(--accent); letter-spacing: 1px; }
-
-    .scrap-row {
-      display: flex;
-      gap: 12px;
-      width: 100%;
-      align-items: stretch;
-    }
-    .film {
-      width: 54%;
-      background: #111;
-      padding: 12px 10px;
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .film img {
-      width: 100%;
-      height: 125px;
-      object-fit: cover;
-      object-position: top;
-      border-radius: 4px;
-      background: #333;
-    }
-    .note {
-      flex: 1;
-      background: var(--paper);
-      border-radius: 10px;
-      padding: 14px;
-      font-size: 14px;
-      line-height: 1.65;
-    }
-    .music-card {
-      width: 100%;
-      background: #6c1222;
-      color: #fff;
-      border-radius: 18px;
-      padding: 16px;
-      text-align: center;
-      box-shadow: 0 12px 28px rgba(0,0,0,.4);
-    }
-    .music-card img {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-      object-position: top;
-      border-radius: 12px;
-      margin-bottom: 12px;
-      background: #333;
-    }
-    .song-link {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: #fff;
-      color: #6c1222;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    .road-page {
-      background: var(--paper);
-      width: 100%;
-      min-height: 460px;
-      border-radius: 16px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-    }
-    .road {
-      height: 140px;
-      border-radius: 999px;
-      border: 26px solid #444;
-      border-left-color: transparent;
-      position: relative;
-    }
-    .road::after {
-      content: "";
-      position: absolute;
-      inset: -13px;
-      border-radius: 999px;
-      border: 3px dashed #fff;
-      border-left-color: transparent;
-    }
-    .nav {
-      display: flex;
-      gap: 10px;
-      padding: 12px 16px 18px;
-      background: rgba(0,0,0,.35);
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    .nav button {
-      flex: 1;
-      padding: 12px;
-      border: 0;
-      border-radius: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      background: #fff;
-      color: var(--bg);
-    }
-    .nav button:disabled { opacity: .4; cursor: default; }
-  </style>
+<style>
+body {margin:0;font-family:Arial,sans-serif}
+#intro {
+position:fixed;inset:0;z-index:10;
+background:linear-gradient(135deg,#190b18,#71304f);
+color:white;display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+text-align:center;padding:25px;
+}
+#intro h1 {color:#ffb4d5;font-size:30px}
+#intro button {
+background:#ff8fbd;border:0;border-radius:25px;
+padding:16px 30px;font-size:18px;color:#40142d;
+}
+#hint {
+position:fixed;top:12px;left:0;right:0;
+z-index:5;text-align:center;color:white;
+text-shadow:0 2px 5px black;pointer-events:none;
+}
+#controls {
+position:fixed;bottom:20px;left:0;right:0;
+z-index:5;display:flex;justify-content:center;gap:10px;
+}
+#controls button {
+width:55px;height:52px;border:1px solid #ffc0dc;
+border-radius:15px;background:#38182d;
+color:white;font-size:23px;
+}
+</style>
 </head>
+
 <body>
-  <div class="phone">
-    <div class="topbar">
-      <span>Happy New Year 💌</span>
-      <span id="counter">1 / 5</span>
-    </div>
 
-    <div class="slides">
-      <section class="slide active">
-        <button type="button" class="envelope-btn" id="openBtn">
-          Open it
-          <div><span class="seal">✦</span></div>
-        </button>
-      </section>
+<div id="intro">
+<h1>❤️ Aliyah's Love Museum ❤️</h1>
+<p>Welcome to our little world.</p>
+<p>Every picture has a memory.<br>
+Every memory has a place in my heart.</p>
+<button onclick="startMuseum()">Enter Our Museum ✨</button>
+</div>
 
-      <section class="slide">
-        <div class="paper">
-          <h2>HAPPY NEW YEAR</h2>
-          <p>
-            Another year passed, and somehow you are still my favorite part of every single day.
-            Thank you for every laugh, every late talk, and for making life feel softer.
-            Here is to a new year full of warmth, peace, and us. 🤎
-          </p>
-        </div>
-      </section>
+<div id="hint">Drag to look around • Use arrows to walk</div>
 
-      <section class="slide">
-        <div class="scrap-row">
-          <div class="film">
-            <img id="photo1" alt="Photo 1" />
-            <img id="photo2" alt="Photo 2" />
-            <img id="photo3" alt="Photo 3" />
-          </div>
-          <div class="note">
-            <strong>Favorite person</strong>
-            <p>Every frame with you feels like home. 🍒</p>
-          </div>
-        </div>
-      </section>
+<div id="controls">
+<button onclick="move(1)">↑</button>
+<button onclick="move(-1)">↓</button>
+<button onclick="move(2)">←</button>
+<button onclick="move(3)">→</button>
+</div>
 
-      <section class="slide">
-        <div class="music-card">
-          <p style="margin:0 0 10px;font-size:12px;letter-spacing:1px;">CLICK HERE TO LISTEN TO OUR SONG</p>
-          <img id="coverImg" alt="Song Cover" />
-          <a id="songLink" class="song-link" target="_blank" rel="noopener">
-            ▶ Listen to our song
-          </a>
-        </div>
-      </section>
+<a-scene
+background="color: #160d18"
+renderer="antialias: true">
 
-      <section class="slide">
-        <div class="road-page">
-          <div class="road"></div>
-          <p style="font-size:20px;font-weight:700;margin:0;">
-            Do you have a map? Because I keep getting lost in your eyes.
-          </p>
-          <div style="font-size:24px;">🤎</div>
-        </div>
-      </section>
-    </div>
+<a-assets>
+<img id="photo1" crossorigin="anonymous" src="https://i.ibb.co/vxg3tHDP/Snapchat-398125916.jpg">
+<img id="photo2" crossorigin="anonymous" src="https://i.ibb.co/mFCD8mXm/Snapchat-1029326169.jpg">
+<img id="photo3" crossorigin="anonymous" src="https://i.ibb.co/TxXFxFTW/Snapchat-1088918405.jpg">
+<img id="photo4" crossorigin="anonymous" src="https://i.ibb.co/Qj6dLzBd/file-0000000038a882109c90ba886dfee0ca.png">
+<img id="photo5" crossorigin="anonymous" src="https://i.ibb.co/ymCzQ2sn/IMG-20261130-070159-160.jpg">
+<img id="photo6" crossorigin="anonymous" src="https://i.ibb.co/hxzgB99m/IMG-20261130-070140-382.jpg">
+<img id="photo7" crossorigin="anonymous" src="https://i.ibb.co/nTh9cx7/Snapchat-1025518812.jpg">
+<img id="photo8" crossorigin="anonymous" src="https://i.ibb.co/sdB9qMwQ/Snapchat-98288309.jpg">
+<img id="photo9" crossorigin="anonymous" src="https://i.ibb.co/xKzr2MJQ/Snapchat-445567521.jpg">
+<img id="photo10" crossorigin="anonymous" src="https://i.ibb.co/1Yvrk5hc/Snapchat-747193950.jpg">
+<img id="photo11" crossorigin="anonymous" src="https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png">
+</a-assets>
 
-    <div class="nav">
-      <button type="button" id="prevBtn">Back</button>
-      <button type="button" id="nextBtn">Next</button>
-    </div>
-  </div>
+<!-- Floor and ceiling -->
+<a-plane rotation="-90 0 0" width="10" height="32"
+position="0 0 -8" color="#392536"></a-plane>
 
-  <script>
-    (function () {
-      const CONFIG = {
-        photo1: "https://i.ibb.co/4Z0NGXCn/Snapchat-155927183.jpg",
-        photo2: "https://i.ibb.co/rRW04vPv/Snapchat-178099721.jpg",
-        photo3: "https://i.ibb.co/7xYn4RVm/IMG-20251110-110324-674.webp",
-        cover:  "https://i.ibb.co/7xYn4RVm/IMG-20251110-110324-674.webp",
-        songUrl: "https://youtu.be/KhqNTjbQ71A"
-      };
+<a-plane rotation="90 0 0" width="10" height="32"
+position="0 6 -8" color="#211421"></a-plane>
 
-      document.getElementById("photo1").src = CONFIG.photo1;
-      document.getElementById("photo2").src = CONFIG.photo2;
-      document.getElementById("photo3").src = CONFIG.photo3;
-      document.getElementById("coverImg").src = CONFIG.cover;
-      document.getElementById("songLink").href = CONFIG.songUrl;
+<!-- Walls -->
+<a-box position="-5 3 -8" width=".3" height="6" depth="32" color="#512d48"></a-box>
+<a-box position="5 3 -8" width=".3" height="6" depth="32" color="#512d48"></a-box>
+<a-box position="0 3 8" width="10" height="6" depth=".3" color="#512d48"></a-box>
+<a-box position="0 3 -24" width="10" height="6" depth=".3" color="#512d48"></a-box>
 
-      const slides = Array.from(document.querySelectorAll(".slide"));
-      const counter = document.getElementById("counter");
-      const prevBtn = document.getElementById("prevBtn");
-      const nextBtn = document.getElementById("nextBtn");
-      const openBtn = document.getElementById("openBtn");
-      let current = 0;
+<!-- Lights -->
+<a-light type="ambient" color="#e8b6d0" intensity="0.8"></a-light>
+<a-light type="point" position="0 5 2" color="#ff9fc9" intensity="1.5"></a-light>
+<a-light type="point" position="0 5 -7" color="#ff9fc9" intensity="1.5"></a-light>
+<a-light type="point" position="0 5 -16" color="#ff9fc9" intensity="1.5"></a-light>
 
-      function goTo(index) {
-        if (index < 0 || index >= slides.length) return;
-        slides[current].classList.remove("active");
-        current = index;
-        slides[current].classList.add("active");
-        counter.textContent = (current + 1) + " / " + slides.length;
-        prevBtn.disabled = current === 0;
-        nextBtn.disabled = current === slides.length - 1;
-      }
+<!-- Museum title -->
+<a-text value="OUR LITTLE STORY"
+position="0 4.8 7.7" align="center"
+color="#ffd2e7" width="8"></a-text>
 
-      openBtn.addEventListener("click", function () { goTo(1); });
-      prevBtn.addEventListener("click", function () { goTo(current - 1); });
-      nextBtn.addEventListener("click", function () { goTo(current + 1); });
-      goTo(0);
-    })();
-  </script>
+<!-- LEFT WALL: FIVE PHOTOS -->
+
+<a-plane position="-4.87 2.8 4" rotation="0 90 0"
+width="2.3" height="2.8" color="#d9a5b8"></a-plane>
+<a-plane position="-4.82 2.8 4" rotation="0 90 0"
+width="2" height="2.5" material="src: #photo1; shader: flat"></a-plane>
+<a-text value="Our first memories"
+position="-4.78 1.25 4" rotation="0 90 0"
+align="center" color="#ffd2e7" width="3"></a-text>
+
+<a-plane position="-4.87 2.8 -2" rotation="0 90 0"
+width="2.3" height="2.8" color="#d9a5b8"></a-plane>
+<a-plane position="-4.82 2.8 -2" rotation="0 90 0"
+width="2" height="2.5" material="src: #photo2; shader: flat"></a-plane>
+<a-text value="Beautiful moments"
+position="-4.78 1.25 -2" rotation="0 90 0"
+align="center" color="#ffd2e7" width="3"></a-text>
+
+<a-plane position="-4.87 2.8 -8" rotation="0 90 0"
+width="2.3" height="2.8" color="#d9a5b8"></a-plane>
+<a-plane position="-4.82 2.8 -8" rotation="0 90 0"
+width="2" height="2.5" material="src: #photo3; shader: flat"></a-plane>
+<a-text value="You and Me"
+position="-4.78 1.25 -8" rotation="0 90 0"
+align="center" color="#ffd2e7" width="3"></a-text>
+
+<a-plane position="-4.87 2.8 -14" rotation="0 90 0"
+width="2.3" height="2.8" color="#d9a5b8"></a-plane>
+<a-plane position="-4.82 2.8 -14" rotation="0 90 0"
+width="2" height="2.5" material="src: #photo4; shader: flat"></a-plane>
+<a-text value="Sweet memories"
+position="-4.78 1.25 -14" rotation="0 90 0"
+align="center" color="#ffd2e7" width="3"></a-text>
+
+<a-plane position="-4.87 2.8 -20" rotation="0 90 0"
+width="2.3" height="2.8" color="#d9a5b8"></a-plane>
+<a-plane position="-4.82 2.8 -20" rotation="0 90 0"
+width="2" height="2.5" material="src: #photo5; shader: flat"></a-plane>
+<a-text value="Forever together"
+position="-4.78 1.25 -20" rotation="0 90 0"
+align="center" color="#ffd2e7" width="3"></a-text>
+
+<!-- RIGHT WALL: FIVE PHOTOS -->
+
+<a-plane position="4.87 2.8 4" rotation="0 -90 0"
+width="2.3" height="2.8" color="#d9a5b8"></a-plane>
+<a-plane position="4.82 2.8 4" rotation="0 -90 0"
+width="2" height="2.5" material="src: #photo6; shader: flat"></a-plane>
+<a-text value="My favorite person"
+position="4.78 1.25 4" rotation="0 -90 0"
+align="center" color="#ffd2e7" width="3"></a-text>
+
+<a-plane position="4.87 2.8 -2" rotation="0 -90 0"
+width="2.3" height="2.8" color="#d9a5b8"></a-plane>
+<a-plane position="4.82 2.8 -2" rotation="0 -90 0"
+width="2" height="2.5" material="src: #photo7; shader: flat"></a-plane>
+<a-text value="Special moments"
+position="4.78 1.25 -2" rotation="0 -90 0"
+align="center" color="#ffd2e7" width="3"></a-text>
+
+<a-plane position="4.87 2.8 -8" rotation="0 -90 0"
+width="2.3" height="2.8" color="#d9a5b8"></a-plane>
+<a-plane position="4.82 2.8 -8" rotation="0 -90 0"
+width="2" height="2.5" material="src: #photo8; shader: flat"></a-plane>
+<a-text value="Our happiness"
+position="4.78 1.25 -8" rotation="0 -90 0"
+align="center" color="#ffd2e7" width="3"></a-text>
+
+<a-plane position="4.87 2.8 -14" rotation="0 -90 0"
+width="2.3" height="2.8" color="#d9a5b8"></a-plane>
+<a-plane position="4.82 2.8 -14" rotation="0 -90 0"
+width="2" height="2.5" material="src: #photo9; shader: flat"></a-plane>
+<a-text value="A beautiful story"
+position="4.78 1.25 -14" rotation="0 -90 0"
+align="center" color="#ffd2e7" width="3"></a-text>
+
+<a-plane position="4.87 2.8 -20" rotation="0 -90 0"
+width="2.3" height="2.8" color="#d9a5b8"></a-plane>
+<a-plane position="4.82 2.8 -20" rotation="0 -90 0"
+width="2" height="2.5" material="src: #photo10; shader: flat"></a-plane>
+<a-text value="My favorite memories"
+position="4.78 1.25 -20" rotation="0 -90 0"
+align="center" color="#ffd2e7" width="3"></a-text>
+
+<!-- EXTRA PHOTO ON BACK WALL -->
+<a-plane position="-3.4 2.8 -23.72" rotation="0 0 0"
+width="2.1" height="2.5" color="#d9a5b8"></a-plane>
+<a-plane position="-3.4 2.8 -23.62" rotation="0 0 0"
+width="1.8" height="2.2" material="src: #photo11; shader: flat"></a-plane>
+<a-text value="New memory ✨"
+position="-3.4 1.45 -23.62" rotation="0 0 0"
+align="center" color="#ffd2e7" width="2.8"></a-text>
+
+<!-- Final message room -->
+<a-text value="A SPECIAL MESSAGE FOR ALIYAH"
+position="0 4 -22.7" align="center"
+color="#ffd2e7" width="8"></a-text>
+
+<a-box position="0 2 -23.5"
+width="4.5" height="2.7" depth=".2"
+color="#6d3555"></a-box>
+
+<a-text value="You make my world beautiful."
+position="0 2.4 -23.35" align="center"
+color="white" width="5"></a-text>
+
+<a-text value="I love you and miss you so much. ❤️"
+position="0 1.7 -23.35" align="center"
+color="#ffb8d6" width="4.5"></a-text>
+
+<a-text value="Since November 28, 2026"
+position="0 1.1 -23.35" align="center"
+color="white" width="3.5"></a-text>
+
+<!-- Camera -->
+<a-entity id="cameraRig" position="0 1.7 6">
+<a-camera look-controls="touchEnabled: true"
+wasd-controls-enabled="false"></a-camera>
+</a-entity>
+
+</a-scene>
+
+<script>
+function startMuseum() {
+document.getElementById('intro').style.display='none';
+}
+
+function move(direction) {
+const rig = document.getElementById('cameraRig');
+const camera = rig.querySelector('a-camera');
+const rotation = camera.object3D.rotation.y;
+
+let x=0,z=0;
+
+if(direction===1) {
+x=-Math.sin(rotation);
+z=-Math.cos(rotation);
+}
+if(direction===-1) {
+x=Math.sin(rotation);
+z=Math.cos(rotation);
+}
+if(direction===2) {
+x=-Math.cos(rotation);
+z=Math.sin(rotation);
+}
+if(direction===3) {
+x=Math.cos(rotation);
+z=-Math.sin(rotation);
+}
+
+const p=rig.object3D.position;
+p.x=Math.max(-4,Math.min(4,p.x+x));
+p.z=Math.max(-23,Math.min(7,p.z+z));
+}
+</script>
+
 </body>
 </html>
