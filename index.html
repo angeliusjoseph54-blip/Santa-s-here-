@@ -1,528 +1,424 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year ❤️</title>
-  <meta property="og:title" content="Happy New Year ❤️" />
-  <meta property="og:description" content="Every photo gets its own page, and every page holds a piece of my heart." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year — Private Keepsake</title>
   <style>
     :root {
-      --bg: #1d0d13;
-      --card: #fbf6f0;
-      --ink: #2b141c;
-      --accent: #7f1d2d;
+      --bg: #241016;
+      --surface: #3b1721;
+      --card: #fff7f8;
+      --ink: #2b1218;
+      --muted: #6c4a52;
+      --accent: #7d1d33;
+      --accent-2: #f4b41a;
+      --petal: #f7e6d5;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #2a1118 0%, #4b1b29 28%, #f8eef0 28%, #fff9fa 100%);
       color: var(--ink);
-      font-family: system-ui, -apple-system, sans-serif;
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
     }
-    .phone {
-      width: 100%;
-      max-width: 430px;
-      background: var(--card);
-      min-height: 100vh;
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 20px 16px 128px;
       position: relative;
-      box-shadow: 0 20px 60px rgba(0,0,0,.45);
-      padding-bottom: 84px;
+      z-index: 2;
     }
 
-    /* Falling petals layer IN FRONT of photos & cards */
-    #petals-layer {
-      position: fixed;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 430px;
-      height: 100vh;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 40;
-    }
-    .petal {
-      position: absolute;
-      top: -44px;
-      opacity: 0.94;
-      will-change: transform, opacity;
-      animation: fall linear forwards;
-      pointer-events: none;
-    }
-    .petal.lucky {
-      pointer-events: auto;
-      cursor: pointer;
-      filter: drop-shadow(0 0 12px rgba(255, 209, 102, 0.95));
-    }
-    .petal svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,.18));
-    }
-    @keyframes fall {
-      0% { transform: translate3d(0, -44px, 0) rotate(0deg) scale(0.95); opacity: 0; }
-      12% { opacity: 0.95; }
-      50% { transform: translate3d(var(--drift, 20px), 52vh, 0) rotate(var(--rot, 180deg)) scale(1.06); }
-      88% { opacity: 0.9; }
-      100% { transform: translate3d(calc(var(--drift, 20px) * -0.6), 108vh, 0) rotate(calc(var(--rot, 180deg) * 1.9)) scale(0.92); opacity: 0; }
-    }
-
-    .topbar {
-      position: sticky;
-      top: 12px;
-      z-index: 50;
+    .top-bar {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       justify-content: center;
-      align-items: center;
-      margin: 0 auto 14px;
-      padding: 0 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
-    .stage-pill, .wish-pill {
-      padding: 7px 14px;
-      border-radius: 999px;
+
+    .pill {
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
-      font-size: 12.5px;
-      font-weight: 600;
-      backdrop-filter: blur(6px);
-      transition: background 0.35s ease, transform 0.25s ease;
-      white-space: nowrap;
-    }
-    .stage-pill { background: rgba(127, 29, 45, 0.92); }
-    .wish-pill {
-      background: rgba(43, 20, 28, 0.88);
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      color: #ffe39f;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      backdrop-filter: blur(8px);
     }
 
     .hero {
       text-align: center;
-      padding: 50px 22px 34px;
-      background: linear-gradient(180deg, #3b111d 0%, var(--card) 100%);
       color: #fff;
-      position: relative;
-      z-index: 10;
+      padding: 8px 6px 26px;
     }
-    .kicker { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #f6dbe3; margin-bottom: 10px; font-weight: 700; }
-    .hero h1 { font-size: 33px; margin-bottom: 10px; }
-    .hero p { color: #f6e7ec; font-size: 15px; line-height: 1.65; }
 
-    /* Seamless connected photo stream (zero gaps between photos) */
-    #pages {
+    .eyebrow {
+      letter-spacing: 0.18em;
+      font-size: 11px;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 7vw, 40px);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 38ch;
+      font-size: 15px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .gallery {
       display: flex;
       flex-direction: column;
       gap: 0;
-      margin: 0;
-      padding: 0;
-      position: relative;
-      z-index: 10;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(36, 16, 22, 0.18);
+      background: #14080c;
     }
-    .page {
-      margin: 0;
-      padding: 0;
-      background: #fff;
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
-    }
-    .page img {
+
+    .gallery img {
+      display: block;
       width: 100%;
       height: auto;
-      display: block;
-      margin: 0;
-      padding: 0;
-      border-radius: 0;
-      background: #efe6ea;
-    }
-    .page-caption-wrap {
-      padding: 14px 18px 16px;
-      background: #fff;
-    }
-    .page-num {
-      font-size: 11.5px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .secret-btn {
-      border: 1px solid rgba(127, 29, 45, 0.22);
-      background: #fdf5f7;
-      color: var(--accent);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .caption { font-size: 15px; line-height: 1.75; color: var(--ink); }
-    .whisper {
-      display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #fff8e7;
-      border: 1px dashed rgba(182, 124, 0, 0.45);
-      color: #5c3b00;
-      font-size: 13.5px;
-      line-height: 1.6;
+      object-fit: cover;
     }
 
-    .media-box, .final-note {
-      position: relative;
-      z-index: 10;
-      margin: 0;
-      padding: 28px 18px;
-      background: #fff;
-      text-align: center;
-      border-top: 1px solid rgba(127, 29, 45, 0.12);
+    .section {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1px solid rgba(125, 29, 51, 0.14);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(43, 18, 24, 0.06);
     }
-    .media-box h2 { font-size: 21px; margin-bottom: 8px; color: var(--ink); }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
     .btn {
-      display: inline-block;
-      margin-top: 12px;
-      margin-inline: 4px;
-      padding: 11px 20px;
-      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
       background: var(--accent);
       color: #fff;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      position: relative;
-      z-index: 55;
-      border: 0;
-      cursor: pointer;
+      margin-top: 12px;
     }
-    .final-note {
-      background: linear-gradient(180deg, #fff 0%, #fdf5f7 100%);
-      transition: box-shadow 0.5s ease;
-    }
-    .final-note.glow { box-shadow: inset 0 0 0 2px rgba(255, 209, 102, 0.85); }
 
-    /* Mini floating player that stays active while scrolling photos */
-    .mini-player {
+    .btn-secondary {
+      background: #641729;
+      color: #fff;
+      margin-top: 10px;
+    }
+
+    .btn-soft {
+      background: #ffe8ed;
+      color: var(--accent);
+      margin-top: 10px;
+    }
+
+    .note-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #fff1f4;
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .note-box.open {
+      display: block;
+    }
+
+    .closing {
+      margin-top: 22px;
+      background: #fff8e6;
+      border: 2px solid var(--accent-2);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .closing h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .closing p {
+      margin: 0;
+      line-height: 1.6;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .player {
       position: fixed;
+      left: 12px;
+      right: 12px;
       bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(402px, 94vw);
-      z-index: 58;
-      background: rgba(43, 20, 28, 0.96);
-      color: #fbf6f0;
-      border: 1px solid rgba(255, 209, 102, 0.4);
-      border-radius: 18px;
-      padding: 10px 14px;
+      max-width: 520px;
+      margin: 0 auto;
+      z-index: 50;
+      background: #2b1218;
+      color: #fff;
+      border-radius: 20px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
-      backdrop-filter: blur(8px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(244, 180, 26, 0.35);
     }
-    .mini-play {
-      width: 38px;
-      height: 38px;
+
+    .play-btn {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
       border-radius: 50%;
       border: 0;
-      background: #ffd166;
-      color: #2b141c;
+      background: var(--accent-2);
+      color: #2b1218;
+      font-size: 17px;
       font-weight: 800;
       cursor: pointer;
-      flex-shrink: 0;
     }
-    .mini-meta { flex: 1; min-width: 0; }
-    .mini-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mini-sub { font-size: 11px; color: #f3dbe2; margin-top: 2px; }
-    .mini-bar { width: 100%; height: 4px; background: rgba(255,255,255,.18); border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .mini-fill { height: 100%; width: 0%; background: #ffd166; transition: width 0.25s linear; }
 
-    #secret-toast { display: none; position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); width: min(390px, 90vw); z-index: 65; background: #2b141c; color: #fbf6f0; padding: 15px 17px; border-radius: 18px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42); border: 1px solid rgba(255, 209, 102, 0.65); font-size: 14px; line-height: 1.65; text-align: center; }
-    #secret-close { margin-top: 10px; padding: 6px 16px; border: 0; border-radius: 999px; background: #ffd166; color: #2b141c; font-weight: 700; cursor: pointer; }
+    .player-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .player-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .petal {
+      position: absolute;
+      top: -24px;
+      width: 14px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--petal);
+      opacity: 0.85;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(40px, 110vh, 0) rotate(320deg);
+      }
+    }
   </style>
 </head>
 <body>
-  <div id="petals-layer" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
 
-  <main class="phone">
+  <main class="app">
+    <div class="top-bar">
+      <div class="pill">Red Roses</div>
+      <div class="pill" id="wishCounter">Wishes: 0</div>
+    </div>
+
     <header class="hero">
-      <div class="topbar">
-        <div class="stage-pill" id="stage-pill">🌹 Stage 1 — Red Roses</div>
-        <div class="wish-pill" id="wish-pill">✨ Wishes: 0</div>
-      </div>
-      <div class="kicker">PRIVATE KEEPSAKE</div>
+      <div class="eyebrow">Private Keepsake</div>
       <h1>Happy New Year</h1>
-      <p>Every photo flows into the next, holding a piece of my heart. Catch glowing golden petals for surprises ✨</p>
+      <p>Every photo flows into the next, holding a piece of my heart. Catch glowing golden petals for surprises.</p>
     </header>
 
-    <section id="pages"></section>
-
-    <section class="media-box" data-stage="white">
-      <div class="page-num"><span>Music Page</span></div>
-      <h2>Perfect — Ed Sheeran</h2>
-      <p class="caption">Plays directly inside the page with zero YouTube redirects once an audio file is linked in AUDIO_SRC.</p>
-      <button class="btn" id="box-play-btn" type="button">Play In-Page ▶</button>
-      <a class="btn" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener">Optional YouTube Link</a>
+    <section class="gallery" id="gallery">
+      <img src="./photo1.jpg" alt="Memory 1" loading="eager" />
+      <img src="./photo2.jpg" alt="Memory 2" loading="lazy" />
+      <img src="./photo3.jpg" alt="Memory 3" loading="lazy" />
+      <img src="./photo4.jpg" alt="Memory 4" loading="lazy" />
+      <img src="./photo5.jpg" alt="Memory 5" loading="lazy" />
+      <img src="./photo6.jpg" alt="Memory 6" loading="lazy" />
+      <img src="./photo7.jpg" alt="Memory 7" loading="lazy" />
+      <img src="./photo8.jpg" alt="Memory 8" loading="lazy" />
+      <img src="./photo9.jpg" alt="Memory 9" loading="lazy" />
     </section>
 
-    <section class="final-note" id="final-note" data-stage="white">
-      <div class="page-num"><span>Closing Note</span></div>
-      <p class="caption">Happy New Year to my favorite person. Here’s to another year of memories together.</p>
-    </section>
+    <section class="section">
+      <div class="section-tag">Music Page</div>
+      <h2 style="margin:0 0 6px;">Perfect — Ed Sheeran</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px;">Plays directly inside the page from <code>perfect.mp3</code> with zero redirects.</p>
 
-    <div class="mini-player" aria-label="In-page music player">
-      <button class="mini-play" id="mini-play" type="button" aria-label="Play or pause">▶</button>
-      <div class="mini-meta">
-        <div class="mini-title">Perfect — Ed Sheeran</div>
-        <div class="mini-sub" id="mini-status">Add MP3 to AUDIO_SRC for auto-start on first tap</div>
-        <div class="mini-bar"><div class="mini-fill" id="mini-fill"></div></div>
+      <button class="btn btn-primary" id="playInPageBtn" type="button">Play In-Page ▶</button>
+      <button class="btn btn-soft" id="unlockNoteBtn" type="button">Unlock note ✉</button>
+
+      <div class="note-box" id="noteBox">
+        Starting another new year with you in my corner is my greatest wish. Every moment we share stays close to me.
       </div>
-    </div>
+    </section>
 
-    <audio id="bg-audio" preload="auto" playsinline></audio>
-
-    <div id="secret-toast" role="status" aria-live="polite">
-      <div id="secret-text">✨ You caught a lucky petal!</div>
-      <button id="secret-close" type="button">Keep scrolling</button>
-    </div>
+    <section class="closing">
+      <h2>Closing Note</h2>
+      <p>Happy New Year to my favorite person. Here’s to more laughs, late talks, and memories we haven’t taken yet.</p>
+    </section>
   </main>
 
+  <div class="player" role="region" aria-label="Audio player">
+    <button class="play-btn" id="playerToggle" type="button" aria-label="Play or pause">▶</button>
+    <div class="player-meta">
+      <div class="player-title">Perfect — Ed Sheeran</div>
+      <div class="player-sub" id="playerStatus">Tap anywhere to start music</div>
+    </div>
+  </div>
+
+  <audio id="bgAudio" src="./perfect.mp3" preload="auto" playsinline loop></audio>
+
   <script>
-    // Upload a direct MP3/OGG next to index.html and set e.g. "./perfect.mp3"
-    const AUDIO_SRC = "";
+    (() => {
+      const AUDIO_SRC = "./perfect.mp3";
+      const audio = document.getElementById("bgAudio");
+      const toggleBtn = document.getElementById("playerToggle");
+      const playInPageBtn = document.getElementById("playInPageBtn");
+      const statusEl = document.getElementById("playerStatus");
+      const unlockNoteBtn = document.getElementById("unlockNoteBtn");
+      const noteBox = document.getElementById("noteBox");
+      const wishCounter = document.getElementById("wishCounter");
+      const petalsContainer = document.getElementById("petals");
 
-    const photos = [
-      { stage: "red",    text: "From the very first look, you turned ordinary days into something I never wanted to end.", whisper: "Secret #1: My heart skipped the second I knew this year had you.", src: "https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" },
-      { stage: "red",    text: "Every second with you feels rare—like a memory my heart saved in gold.", whisper: "Secret #2: I still replay this moment whenever I miss you.", src: "https://i.ibb.co/20JPmcVt/file-00000000e5d89210ba41f11abab79486.png" },
-      { stage: "red",    text: "Your smile is still the easiest way to quiet every storm inside me.", whisper: "Secret #3: One laugh from you beats every plan I ever made.", src: "https://i.ibb.co/TMKfsvxR/file-00000000ae409210895362066ff226ac.png" },
-      { stage: "yellow", text: "Golden days, warm laughs, and a feeling that stays long after the moment passes.", whisper: "Secret #4: Sunlight always looks warmer next to you.", src: "https://i.ibb.co/gZ3wHN78/IMG-20261027-WA0068.jpg" },
-      { stage: "yellow", text: "It’s always the tiny details with you that end up meaning the whole world.", whisper: "Secret #5: You make even silence feel like a conversation.", src: "https://i.ibb.co/tTy8FS7j/Snapchat-2012574190.jpg" },
-      { stage: "yellow", text: "No matter where the road goes, my favorite destination is right next to you.", whisper: "Secret #6: Every detour was worth it for this view.", src: "https://i.ibb.co/0pQCj8zp/file-00000000b2c09210a6ed4b28406ec541.png" },
-      { stage: "white",  text: "In a noisy world, being close to you is the calmest peace I know.", whisper: "Secret #7: You are my favorite safe place.", src: "https://i.ibb.co/Z61MQk09/Snapchat-1032778956.jpg" },
-      { stage: "white",  text: "Out of everything I’ve seen this year, you are still my favorite view.", whisper: "Secret #8: No filter ever needed.", src: "https://i.ibb.co/rKNDhPC8/Snapchat-1949011620.jpg" },
-      { stage: "white",  text: "Walking into the new year with you in my heart is already my greatest wish.", whisper: "Secret #9: Here’s to every sunrise ahead of us.", src: "https://i.ibb.co/0Vn2hmSd/Snapchat-1702303352.jpg" }
-    ];
-
-    const pagesContainer = document.getElementById("pages");
-    photos.forEach((p, i) => {
-      const article = document.createElement("article");
-      article.className = "page";
-      article.dataset.stage = p.stage;
-      article.innerHTML = `
-        <img src="${p.src}" alt="Memory ${i + 1}" loading="lazy" />
-        <div class="page-caption-wrap">
-          <div class="page-num">
-            <span>Page ${i + 1} of ${photos.length}</span>
-            <button class="secret-btn" type="button" data-whisper="w-${i}">Unlock note ✉️</button>
-          </div>
-          <p class="caption">${p.text}</p>
-          <div class="whisper" id="w-${i}">${p.whisper}</div>
-        </div>
-      `;
-      pagesContainer.appendChild(article);
-    });
-
-    document.querySelectorAll(".secret-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const box = document.getElementById(btn.dataset.whisper);
-        const open = box.style.display === "block";
-        box.style.display = open ? "none" : "block";
-        btn.textContent = open ? "Unlock note ✉️" : "Hide note ✨";
-        if (!open) burstPetals(8);
-      });
-    });
-
-    // In-page audio controller (never forces YouTube redirect)
-    const audio = document.getElementById("bg-audio");
-    const miniPlay = document.getElementById("mini-play");
-    const boxPlay = document.getElementById("box-play-btn");
-    const miniStatus = document.getElementById("mini-status");
-    const miniFill = document.getElementById("mini-fill");
-    let userPaused = false;
-
-    if (AUDIO_SRC) {
       audio.src = AUDIO_SRC;
-      audio.loop = true;
-    }
+      let wishes = 0;
 
-    async function startAudioIfPossible() {
-      if (!AUDIO_SRC || userPaused || !audio.paused) return;
-      try {
-        await audio.play();
-        miniPlay.textContent = "❚❚";
-        boxPlay.textContent = "Pause In-Page ❚❚";
-        miniStatus.textContent = "Playing while you scroll";
-      } catch {
-        miniStatus.textContent = "Tap ▶ to start audio";
+      function setPlayingUI(isPlaying, message) {
+        toggleBtn.textContent = isPlaying ? "❚❚" : "▶";
+        playInPageBtn.textContent = isPlaying ? "Playing In-Page ❚❚" : "Play In-Page ▶";
+        if (message) {
+          statusEl.textContent = message;
+        } else {
+          statusEl.textContent = isPlaying
+            ? "Playing inside page — Perfect"
+            : "Tap anywhere to start music";
+        }
       }
-    }
 
-    async function toggleAudio() {
-      if (!AUDIO_SRC) {
-        miniStatus.textContent = "No MP3 linked — add a file to AUDIO_SRC";
-        return;
-      }
-      if (audio.paused) {
-        userPaused = false;
-        await startAudioIfPossible();
-      } else {
-        userPaused = true;
-        audio.pause();
-        miniPlay.textContent = "▶";
-        boxPlay.textContent = "Play In-Page ▶";
-        miniStatus.textContent = "Paused";
-      }
-    }
-
-    // Attempt autoplay on load, then unlock on first touch/scroll gesture
-    window.addEventListener("load", startAudioIfPossible);
-    ["pointerdown", "touchstart", "scroll"].forEach((ev) => {
-      window.addEventListener(ev, startAudioIfPossible, { once: true, passive: true });
-    });
-
-    miniPlay.addEventListener("click", toggleAudio);
-    boxPlay.addEventListener("click", toggleAudio);
-    audio.addEventListener("timeupdate", () => {
-      if (!audio.duration) return;
-      miniFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
-    });
-
-    const roseSvg = (fill, stroke) => `
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M32 6c9 5 16 14 16 25 0 13-7 23-16 27-9-4-16-14-16-27C16 20 23 11 32 6z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
-        <path d="M32 14c-5 7-7 15-5 25" fill="none" stroke="${stroke}" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
-      </svg>
-    `;
-
-    const stageConfig = {
-      red:    { emoji: "🌹", label: "Stage 1 — Red Roses",    svg: roseSvg("#c9184a", "#7f1d2d"), duration: 6400, interval: 380, drift: 18,  rot: 150, bg: "rgba(127, 29, 45, 0.92)" },
-      yellow: { emoji: "🌼", label: "Stage 2 — Yellow Roses", svg: roseSvg("#f4b400", "#a66b00"), duration: 5000, interval: 310, drift: 42,  rot: 260, bg: "rgba(146, 102, 12, 0.94)" },
-      white:  { emoji: "🤍", label: "Stage 3 — White Roses",  svg: roseSvg("#fffdf9", "#c8b8be"), duration: 8200, interval: 520, drift: -22, rot: 110, bg: "rgba(65, 58, 66, 0.92)" }
-    };
-
-    let currentStage = "red";
-    let wishesCount = 0;
-    const pill = document.getElementById("stage-pill");
-    const wishPill = document.getElementById("wish-pill");
-    const layer = document.getElementById("petals-layer");
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const next = entry.target.dataset.stage;
-          if (next && next !== currentStage) {
-            currentStage = next;
-            const cfg = stageConfig[next];
-            pill.textContent = `${cfg.emoji} ${cfg.label}`;
-            pill.style.background = cfg.bg;
-            restartSpawner();
+      async function playAudio() {
+        try {
+          audio.muted = false;
+          await audio.play();
+          setPlayingUI(true);
+          removeUnlockListeners();
+        } catch (err) {
+          if (audio.error) {
+            setPlayingUI(false, "Audio file error — check perfect.mp3");
+          } else {
+            setPlayingUI(false, "Tap Play or touch screen to start");
           }
         }
+      }
+
+      const unlockEvents = ["pointerdown", "touchstart", "click", "scroll", "keydown"];
+      function removeUnlockListeners() {
+        unlockEvents.forEach((ev) => document.removeEventListener(ev, playAudio, true));
+      }
+
+      unlockEvents.forEach((ev) =>
+        document.addEventListener(ev, playAudio, { passive: true, capture: true })
+      );
+
+      toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (audio.paused) {
+          playAudio();
+        } else {
+          audio.pause();
+          setPlayingUI(false, "Paused — tap to resume");
+        }
       });
-    }, { threshold: 0.45 });
 
-    document.querySelectorAll("[data-stage]").forEach((el) => observer.observe(el));
+      playInPageBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        playAudio();
+      });
 
-    const secretNotes = [
-      "✨ Lucky petal #1: Every year feels brighter just because you’re in it.",
-      "🌹 Lucky petal #2: My first wish for the new year is still your happiness.",
-      "🤍 Lucky petal #3: If I had to choose all over again, I’d still choose you.",
-      "💛 Lucky petal #4: Keep that spark—it’s my favorite light.",
-      "🥂 Lucky petal #5: May every month bring you closer to what you love.",
-      "❤️ Lucky petal #6: Always yours in every season."
-    ];
-    let secretIdx = 0;
-    let petalCounter = 0;
+      audio.addEventListener("error", () => {
+        setPlayingUI(false, "Could not load ./perfect.mp3");
+      });
 
-    const toast = document.getElementById("secret-toast");
-    const toastText = document.getElementById("secret-text");
-    document.getElementById("secret-close").addEventListener("click", () => { toast.style.display = "none"; });
+      unlockNoteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        noteBox.classList.toggle("open");
+        wishes += 1;
+        wishCounter.textContent = `Wishes: ${wishes}`;
+        playAudio();
+      });
 
-    function spawnPetal(forceLucky = false) {
-      const cfg = stageConfig[currentStage];
-      const petal = document.createElement("div");
-      petal.className = "petal";
-
-      petalCounter++;
-      const isLucky = forceLucky || petalCounter % 12 === 0;
-
-      const size = isLucky ? 36 : 20 + Math.random() * 14;
-      petal.style.width = `${size}px`;
-      petal.style.height = `${size}px`;
-      petal.style.left = `${Math.random() * 88}%`;
-
-      const dir = Math.random() > 0.5 ? 1 : -1;
-      petal.style.setProperty("--drift", `${dir * (cfg.drift * (0.7 + Math.random() * 0.6))}px`);
-      petal.style.setProperty("--rot", `${dir * cfg.rot}deg`);
-
-      const dur = cfg.duration + (Math.random() * 1400 - 700);
-      petal.style.animationDuration = `${dur}ms`;
-
-      if (isLucky) {
-        petal.classList.add("lucky");
-        petal.innerHTML = roseSvg("#ffd166", "#b67c00");
-        petal.addEventListener("click", (e) => {
-          e.stopPropagation();
-          wishesCount++;
-          wishPill.textContent = `✨ Wishes: ${wishesCount}`;
-          toastText.textContent = secretNotes[secretIdx % secretNotes.length];
-          secretIdx++;
-          toast.style.display = "block";
-          burstPetals(14);
-          petal.remove();
-        }, { once: true });
-      } else {
-        petal.innerHTML = cfg.svg;
+      for (let i = 0; i < 16; i++) {
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.animationDuration = `${6 + Math.random() * 6}s`;
+        petal.style.animationDelay = `${Math.random() * 5}s`;
+        if (i % 4 === 0) {
+          petal.style.background = "#f4b41a";
+        }
+        petalsContainer.appendChild(petal);
       }
 
-      layer.appendChild(petal);
-      setTimeout(() => petal.remove(), dur + 250);
-    }
-
-    function burstPetals(count = 20) {
-      for (let i = 0; i < count; i++) {
-        setTimeout(() => spawnPetal(false), i * 45);
-      }
-    }
-
-    let spawnerId = null;
-    function restartSpawner() {
-      if (spawnerId) clearInterval(spawnerId);
-      spawnPetal(false);
-      spawnerId = setInterval(() => spawnPetal(false), stageConfig[currentStage].interval);
-    }
-
-    const musicBox = document.querySelector(".media-box");
-    let musicBurstDone = false;
-    if (musicBox) {
-      new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !musicBurstDone) {
-            musicBurstDone = true;
-            burstPetals(24);
-          }
-        });
-      }, { threshold: 0.5 }).observe(musicBox);
-    }
-
-    const finalNote = document.getElementById("final-note");
-    if (finalNote) {
-      new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          finalNote.classList.toggle("glow", entry.isIntersecting);
-        });
-      }, { threshold: 0.6 }).observe(finalNote);
-    }
-
-    restartSpawner();
+      playAudio();
+    })();
   </script>
 </body>
 </html>
