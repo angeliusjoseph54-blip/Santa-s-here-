@@ -28,7 +28,7 @@
   .book {
     width: 100%;
     max-width: 430px;
-    min-height: 660px;
+    min-height: 670px;
     background: var(--paper);
     border-radius: 22px;
     box-shadow: 0 24px 60px rgba(0,0,0,.45);
@@ -43,7 +43,7 @@
 
   /* Cover */
   .seal {
-    width: 74px; height: 74px; margin: 46px auto 18px;
+    width: 74px; height: 74px; margin: 56px auto 18px;
     border-radius: 50%; background: var(--crimson); color: #ffe9ee;
     display: flex; align-items: center; justify-content: center;
     font-size: 32px; box-shadow: 0 10px 24px rgba(143,29,44,.35);
@@ -56,41 +56,54 @@
     border: 0; border-radius: 999px; padding: 14px 32px; font-size: 16px; cursor: pointer;
   }
 
-  /* Letter */
+  /* Photo Pages */
   .tag { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); font-weight: bold; }
-  h2 { color: var(--crimson); margin: 6px 0 14px; font-size: 24px; }
-  .letter p { line-height: 1.85; font-size: 16px; margin: 0 0 14px; }
-  .hero-photo {
-    width: 100%; height: 240px; object-fit: cover;
-    border-radius: 14px; margin: 12px 0 16px; box-shadow: 0 10px 24px rgba(0,0,0,.14);
-  }
-
-  /* Film Strip */
-  .film { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+  h2 { color: var(--crimson); margin: 6px 0 14px; font-size: 23px; }
   .polaroid {
-    background: #fff; padding: 7px 7px 14px; border-radius: 8px;
-    box-shadow: 0 6px 16px rgba(0,0,0,.1);
+    background: #fff;
+    padding: 12px 12px 22px;
+    border-radius: 14px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.14);
+    margin-top: 8px;
   }
-  .polaroid img { width: 100%; height: 135px; object-fit: cover; border-radius: 5px; display: block; }
-  .cap { font-size: 12px; color: #5c3a46; margin-top: 6px; text-align: center; font-style: italic; }
+  .polaroid img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+  }
+  .quote {
+    margin-top: 18px;
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--crimson);
+    text-align: center;
+    font-style: italic;
+  }
 
   /* Song Card */
   .song-box {
     background: #231119; color: #fff; border-radius: 18px;
-    padding: 22px; margin-top: 16px; text-align: center;
+    padding: 24px; margin-top: 18px; text-align: center;
   }
-  .song-box img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 14px; }
+  .song-slot {
+    width: 100%; height: 220px; border-radius: 12px;
+    border: 1.5px dashed rgba(255,255,255,.35); background: rgba(255,255,255,.06);
+    display: flex; align-items: center; justify-content: center;
+    color: #ffd6e6; font-size: 13px; margin-bottom: 16px;
+  }
   .song-link {
-    display: inline-block; margin-top: 12px; background: var(--rose);
-    color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: bold;
+    display: inline-block; margin-top: 14px; background: var(--rose);
+    color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 999px; font-weight: bold;
   }
 
-  /* Final Quote */
+  /* Final Note */
   .quote-card {
-    margin-top: 14px; padding: 20px; border-radius: 16px;
+    margin-top: 24px; padding: 24px; border-radius: 16px;
     background: #fceef2; border-left: 4px solid var(--crimson);
   }
-  .quote-card p { font-size: 18px; line-height: 1.7; color: var(--crimson); margin: 0 0 12px; }
+  .quote-card p { font-size: 19px; line-height: 1.75; color: var(--crimson); margin: 0 0 14px; }
 
   /* Nav */
   .nav {
@@ -109,69 +122,90 @@
 <body>
 
 <div class="book">
-  <!-- Page 1: Cover -->
+  <!-- 1: Cover -->
   <section class="page active center">
     <div class="seal">❤️</div>
     <div class="tag">Private Keepsake</div>
     <h1>Happy New Year</h1>
-    <p class="sub">Every photo here is a heartbeat I kept for you,<br>and every page is a promise for the year ahead.</p>
+    <p class="sub">Every photo gets its own page,<br>and every page holds a piece of my heart.</p>
     <button class="open-btn" onclick="go(1)">Open It ✨</button>
   </section>
 
-  <!-- Page 2: Letter -->
-  <section class="page letter">
-    <div class="tag">Page 02 • The Letter</div>
-    <h2>Where My Year Begins</h2>
-    <img class="hero-photo" src="https://i.ibb.co/vxg3tHDP/Snapchat-398125916.jpg" alt="Memory 1">
-    <p>Out of every day that passed, the ones with you are the only ones I never want to edit or forget.</p>
-    <p>If I could wrap one feeling for the new year, it would be the calm of knowing I still get to choose you.</p>
-  </section>
-
-  <!-- Page 3: Film Strip (Photos 2 to 7) -->
+  <!-- 2: Photo 1 -->
   <section class="page">
-    <div class="tag">Page 03 • Favorite Person</div>
-    <h2>Frames I Replay</h2>
-    <div class="film">
-      <div class="polaroid"><img src="https://i.ibb.co/mFCD8mXm/Snapchat-1029326169.jpg" alt=""><div class="cap">Still my favorite view.</div></div>
-      <div class="polaroid"><img src="https://i.ibb.co/TxXFxFTW/Snapchat-1088918405.jpg" alt=""><div class="cap">Where time slows down.</div></div>
-      <div class="polaroid"><img src="https://i.ibb.co/Qj6dLzBd/file-0000000038a882109c90ba886dfee0ca.png" alt=""><div class="cap">Soft light, softer us.</div></div>
-      <div class="polaroid"><img src="https://i.ibb.co/ymCzQ2sn/IMG-20261130-070159-160.jpg" alt=""><div class="cap">A memory worth keeping.</div></div>
-      <div class="polaroid"><img src="https://i.ibb.co/hxzgB99m/IMG-20261130-070140-382.jpg" alt=""><div class="cap">Home in one frame.</div></div>
-      <div class="polaroid"><img src="https://i.ibb.co/nTh9cx7/Snapchat-1025518812.jpg" alt=""><div class="cap">Always you.</div></div>
+    <div class="tag">Memory 01</div>
+    <h2>Where It All Starts</h2>
+    <div class="polaroid">
+      <img src="https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" alt="Memory 1">
     </div>
+    <p class="quote">“Out of every beginning I’ve ever known, choosing you is still the bravest and softest thing I did.”</p>
   </section>
 
-  <!-- Page 4: Song & Extra Memories (Photos 8 to 11) -->
+  <!-- 3: Photo 2 -->
   <section class="page">
-    <div class="tag">Page 04 • Our Soundtrack</div>
-    <h2>Play This While You Read</h2>
+    <div class="tag">Memory 02</div>
+    <h2>My Favorite View</h2>
+    <div class="polaroid">
+      <img src="https://i.ibb.co/20JPmcVt/file-00000000e5d89210ba41f11abab79486.png" alt="Memory 2">
+    </div>
+    <p class="quote">“Even if the whole world went quiet, looking at you would still feel like my favorite song.”</p>
+  </section>
+
+  <!-- 4: Photo 3 -->
+  <section class="page">
+    <div class="tag">Memory 03</div>
+    <h2>Stillness With You</h2>
+    <div class="polaroid">
+      <img src="https://i.ibb.co/TMKfsvxR/file-00000000ae409210895362066ff226ac.png" alt="Memory 3">
+    </div>
+    <p class="quote">“You aren’t just the person I love; you’re the place my mind finally rests.”</p>
+  </section>
+
+  <!-- 5: Photo 4 -->
+  <section class="page">
+    <div class="tag">Memory 04</div>
+    <h2>Soft Light</h2>
+    <div class="polaroid">
+      <img src="https://i.ibb.co/0Vn2hmSd/Snapchat-1702303352.jpg" alt="Memory 4">
+    </div>
+    <p class="quote">“Every year changes the calendar, yet somehow every good memory still has your name on it.”</p>
+  </section>
+
+  <!-- 6: Photo 5 -->
+  <section class="page">
+    <div class="tag">Memory 05</div>
+    <h2>Always Yours</h2>
+    <div class="polaroid">
+      <img src="https://i.ibb.co/tTy8FS7j/Snapchat-2012574190.jpg" alt="Memory 5">
+    </div>
+    <p class="quote">“If I had to live this year a hundred times, I’d still reach for your hand first.”</p>
+  </section>
+
+  <!-- 7: Song Card -->
+  <section class="page">
+    <div class="tag">Our Soundtrack</div>
+    <h2>Press Play For Us</h2>
     <div class="song-box">
-      <img src="https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" alt="New Memory">
+      <div class="song-slot">Cover Slot — Song Card</div>
       <div><strong>Our New Chapter</strong></div>
       <div style="font-size:13px;opacity:.8;margin-top:4px;">Tap below to open your song on YouTube</div>
       <a class="song-link" href="https://www.youtube.com/results?search_query=romantic+song" target="_blank" rel="noopener">CLICK HERE TO LISTEN</a>
     </div>
-    <div class="film" style="margin-top:14px;">
-      <div class="polaroid"><img src="https://i.ibb.co/sdB9qMwQ/Snapchat-98288309.jpg" alt=""><div class="cap">Closer every day.</div></div>
-      <div class="polaroid"><img src="https://i.ibb.co/xKzr2MJQ/Snapchat-445567521.jpg" alt=""><div class="cap">My favorite detour.</div></div>
-      <div class="polaroid"><img src="https://i.ibb.co/1Yvrk5hc/Snapchat-747193950.jpg" alt=""><div class="cap">Worth every mile.</div></div>
-      <div class="polaroid"><img src="https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" alt=""><div class="cap">And still counting.</div></div>
-    </div>
   </section>
 
-  <!-- Page 5: Ending -->
+  <!-- 8: Final Note -->
   <section class="page">
-    <div class="tag">Page 05 • Final Note</div>
+    <div class="tag">Final Note</div>
     <h2>No Map Needed</h2>
     <div class="quote-card">
       <p>“Do you have a map? Because even in a crowded room, my eyes still lose their way back to you.”</p>
-      <div class="sub">Here’s to every road we haven’t taken yet — happy new year, my love. ❤️</div>
+      <div class="sub">Happy new year to my favorite chapter. ❤️</div>
     </div>
   </section>
 
   <div class="nav">
     <button id="prevBtn" onclick="go(current - 1)" disabled>Prev</button>
-    <span class="dots" id="counter">1 / 5</span>
+    <span class="dots" id="counter">1 / 8</span>
     <button id="nextBtn" onclick="go(current + 1)">Next</button>
   </div>
 </div>
