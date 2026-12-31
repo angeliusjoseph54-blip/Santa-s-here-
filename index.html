@@ -268,9 +268,9 @@
     <section class="media-box" data-stage="white">
       <div class="page-num"><span>Music Page</span></div>
       <h2>Perfect — Ed Sheeran</h2>
-      <p class="caption">Use the in-page player below to keep listening while scrolling, or open YouTube if no local audio file is set.</p>
+      <p class="caption">Plays directly inside the page with zero YouTube redirects once an audio file is linked in AUDIO_SRC.</p>
       <button class="btn" id="box-play-btn" type="button">Play In-Page ▶</button>
-      <a class="btn" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener">Open on YouTube</a>
+      <a class="btn" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener">Optional YouTube Link</a>
     </section>
 
     <section class="final-note" id="final-note" data-stage="white">
@@ -282,12 +282,12 @@
       <button class="mini-play" id="mini-play" type="button" aria-label="Play or pause">▶</button>
       <div class="mini-meta">
         <div class="mini-title">Perfect — Ed Sheeran</div>
-        <div class="mini-sub" id="mini-status">Ready (add direct MP3 URL or open YouTube)</div>
+        <div class="mini-sub" id="mini-status">Add MP3 to AUDIO_SRC for auto-start on first tap</div>
         <div class="mini-bar"><div class="mini-fill" id="mini-fill"></div></div>
       </div>
     </div>
 
-    <audio id="bg-audio" preload="none"></audio>
+    <audio id="bg-audio" preload="auto" playsinline></audio>
 
     <div id="secret-toast" role="status" aria-live="polite">
       <div id="secret-text">✨ You caught a lucky petal!</div>
@@ -296,7 +296,7 @@
   </main>
 
   <script>
-    // Put your direct MP3/OGG URL here (e.g. "./perfect.mp3" uploaded next to index.html)
+    // Upload a direct MP3/OGG next to index.html and set e.g. "./perfect.mp3"
     const AUDIO_SRC = "";
 
     const photos = [
@@ -340,40 +340,53 @@
       });
     });
 
-    // In-page audio controller
+    // In-page audio controller (never forces YouTube redirect)
     const audio = document.getElementById("bg-audio");
     const miniPlay = document.getElementById("mini-play");
     const boxPlay = document.getElementById("box-play-btn");
     const miniStatus = document.getElementById("mini-status");
     const miniFill = document.getElementById("mini-fill");
+    let userPaused = false;
 
     if (AUDIO_SRC) {
       audio.src = AUDIO_SRC;
       audio.loop = true;
     }
 
+    async function startAudioIfPossible() {
+      if (!AUDIO_SRC || userPaused || !audio.paused) return;
+      try {
+        await audio.play();
+        miniPlay.textContent = "❚❚";
+        boxPlay.textContent = "Pause In-Page ❚❚";
+        miniStatus.textContent = "Playing while you scroll";
+      } catch {
+        miniStatus.textContent = "Tap ▶ to start audio";
+      }
+    }
+
     async function toggleAudio() {
       if (!AUDIO_SRC) {
-        miniStatus.textContent = "No MP3 linked — use Open on YouTube";
-        window.open("https://www.youtube.com/watch?v=2Vv-BfVoq4g", "_blank", "noopener");
+        miniStatus.textContent = "No MP3 linked — add a file to AUDIO_SRC";
         return;
       }
       if (audio.paused) {
-        try {
-          await audio.play();
-          miniPlay.textContent = "❚❚";
-          boxPlay.textContent = "Pause In-Page ❚❚";
-          miniStatus.textContent = "Playing while you scroll";
-        } catch {
-          miniStatus.textContent = "Tap again to allow playback";
-        }
+        userPaused = false;
+        await startAudioIfPossible();
       } else {
+        userPaused = true;
         audio.pause();
         miniPlay.textContent = "▶";
         boxPlay.textContent = "Play In-Page ▶";
         miniStatus.textContent = "Paused";
       }
     }
+
+    // Attempt autoplay on load, then unlock on first touch/scroll gesture
+    window.addEventListener("load", startAudioIfPossible);
+    ["pointerdown", "touchstart", "scroll"].forEach((ev) => {
+      window.addEventListener(ev, startAudioIfPossible, { once: true, passive: true });
+    });
 
     miniPlay.addEventListener("click", toggleAudio);
     boxPlay.addEventListener("click", toggleAudio);
