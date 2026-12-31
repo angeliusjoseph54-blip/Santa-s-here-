@@ -120,12 +120,12 @@
       align-items: center;
       gap: 8px;
       margin-top: 16px;
-      padding: 11px 22px;
+      padding: 12px 24px;
       border-radius: 999px;
       border: 1px solid rgba(255, 209, 102, 0.75);
       background: #ffd166;
       color: #2b141c;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
       position: relative;
@@ -326,12 +326,12 @@
       <button class="mini-play" id="mini-play" type="button" aria-label="Play or pause">▶</button>
       <div class="mini-meta">
         <div class="mini-title">Perfect — Ed Sheeran</div>
-        <div class="mini-sub" id="mini-status">Tap anywhere to start music</div>
+        <div class="mini-sub" id="mini-status">Tap Here to start music</div>
         <div class="mini-bar"><div class="mini-fill" id="mini-fill"></div></div>
       </div>
     </div>
 
-    <audio id="bg-audio" preload="auto" playsinline></audio>
+    <audio id="bg-audio" src="./perfect.mp3" preload="auto" loop playsinline></audio>
 
     <div id="secret-toast" role="status" aria-live="polite">
       <div id="secret-text">✨ You caught a lucky petal!</div>
@@ -459,51 +459,46 @@
     const topPlay = document.getElementById("top-play-btn");
     const miniStatus = document.getElementById("mini-status");
     const miniFill = document.getElementById("mini-fill");
-    let userPaused = false;
 
-    if (AUDIO_SRC) {
+    if (AUDIO_SRC && audio.getAttribute("src") !== AUDIO_SRC) {
       audio.src = AUDIO_SRC;
-      audio.loop = true;
     }
+    audio.loop = true;
 
     function syncAudioButtons(isPlaying) {
       miniPlay.textContent = isPlaying ? "❚❚" : "▶";
       topPlay.textContent = isPlaying ? "Playing ❚❚" : "Tap Here ▶";
-      miniStatus.textContent = isPlaying ? "Playing while you scroll" : "Paused";
+      miniStatus.textContent = isPlaying ? "Playing while you scroll" : "Paused — tap Tap Here to play";
     }
 
-    async function startAudioIfPossible() {
-      if (!AUDIO_SRC || userPaused || !audio.paused) return;
+    async function playSong() {
       try {
+        audio.muted = false;
         await audio.play();
         syncAudioButtons(true);
       } catch {
-        miniStatus.textContent = "Tap Here to start audio";
+        miniStatus.textContent = "Check perfect.mp3 or tap again";
       }
     }
 
-    async function toggleAudio() {
+    async function toggleAudio(e) {
+      if (e) e.stopPropagation();
       if (!AUDIO_SRC) {
         miniStatus.textContent = "No MP3 linked — add a file to AUDIO_SRC";
         return;
       }
       if (audio.paused) {
-        userPaused = false;
-        await startAudioIfPossible();
+        await playSong();
       } else {
-        userPaused = true;
         audio.pause();
         syncAudioButtons(false);
       }
     }
 
-    window.addEventListener("load", startAudioIfPossible);
-    ["pointerdown", "touchstart", "scroll"].forEach((ev) => {
-      window.addEventListener(ev, startAudioIfPossible, { once: true, passive: true });
-    });
-
-    miniPlay.addEventListener("click", toggleAudio);
     topPlay.addEventListener("click", toggleAudio);
+    miniPlay.addEventListener("click", toggleAudio);
+    audio.addEventListener("play", () => syncAudioButtons(true));
+    audio.addEventListener("pause", () => syncAudioButtons(false));
     audio.addEventListener("timeupdate", () => {
       if (!audio.duration) return;
       miniFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
