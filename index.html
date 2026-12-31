@@ -87,18 +87,43 @@
     .gallery {
       display: flex;
       flex-direction: column;
-      gap: 0;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 18px 45px rgba(36, 16, 22, 0.18);
-      background: #14080c;
+      gap: 16px;
     }
 
-    .gallery img {
+    .photo-card {
+      background: var(--card);
+      border: 1px solid rgba(125, 29, 51, 0.14);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(36, 16, 22, 0.12);
+    }
+
+    .photo-card img {
       display: block;
       width: 100%;
       height: auto;
       object-fit: cover;
+      background: #14080c;
+    }
+
+    .photo-caption {
+      padding: 14px 16px 16px;
+    }
+
+    .photo-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .photo-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
     }
 
     .section {
@@ -327,21 +352,22 @@
 
   <script>
     (() => {
-      // ضع أسماء أو روابط صورك الـ 9 هنا (لو رفعتها في نفس مجلد المستودع خلّيها ./photo1.jpg ... ./photo9.jpg)
-      const PHOTO_SOURCES = [
-        "./photo1.jpg",
-        "./photo2.jpg",
-        "./photo3.jpg",
-        "./photo4.jpg",
-        "./photo5.jpg",
-        "./photo6.jpg",
-        "./photo7.jpg",
-        "./photo8.jpg",
-        "./photo9.jpg"
+      // عدّل الصور والكلام اللي تحت كل صورة هنا براحتك
+      const MEMORIES = [
+        { src: "./photo1.jpg", label: "Memory 1", caption: "Where it all started — my favorite quiet moment with you." },
+        { src: "./photo2.jpg", label: "Memory 2", caption: "Your laugh still makes any ordinary day feel special." },
+        { src: "./photo3.jpg", label: "Memory 3", caption: "Side by side, turning small seconds into stories." },
+        { src: "./photo4.jpg", label: "Memory 4", caption: "Warm light, zero rush, and feeling completely at home." },
+        { src: "./photo5.jpg", label: "Memory 5", caption: "Every frame here carries a piece of my heart." },
+        { src: "./photo6.jpg", label: "Memory 6", caption: "Late talks and inside jokes I never want to forget." },
+        { src: "./photo7.jpg", label: "Memory 7", caption: "My favorite view is still right next to you." },
+        { src: "./photo8.jpg", label: "Memory 8", caption: "Through every season, you stay my constant." },
+        { src: "./photo9.jpg", label: "Memory 9", caption: "Walking into the new year with you in my corner." }
       ];
 
       const gallery = document.getElementById("gallery");
       const localPhotosInput = document.getElementById("localPhotosInput");
+      let currentCaptions = MEMORIES.map((m) => m.caption);
 
       function makePlaceholderSvg(index) {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720">
@@ -358,12 +384,15 @@
         return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
       }
 
-      function renderGallery(sources) {
+      function renderGallery(items) {
         gallery.innerHTML = "";
-        sources.slice(0, 9).forEach((src, i) => {
+        items.slice(0, 9).forEach((item, i) => {
+          const card = document.createElement("article");
+          card.className = "photo-card";
+
           const img = document.createElement("img");
-          img.src = src;
-          img.alt = `Memory ${i + 1}`;
+          img.src = item.src;
+          img.alt = item.label || `Memory ${i + 1}`;
           img.loading = i === 0 ? "eager" : "lazy";
           img.addEventListener("error", () => {
             if (!img.dataset.fallbackApplied) {
@@ -371,20 +400,37 @@
               img.src = makePlaceholderSvg(i + 1);
             }
           });
-          gallery.appendChild(img);
+
+          const capWrap = document.createElement("div");
+          capWrap.className = "photo-caption";
+
+          const label = document.createElement("div");
+          label.className = "photo-label";
+          label.textContent = item.label || `Memory ${i + 1}`;
+
+          const text = document.createElement("p");
+          text.className = "photo-text";
+          text.textContent = item.caption || currentCaptions[i] || "";
+
+          capWrap.appendChild(label);
+          capWrap.appendChild(text);
+          card.appendChild(img);
+          card.appendChild(capWrap);
+          gallery.appendChild(card);
         });
       }
 
-      renderGallery(PHOTO_SOURCES);
+      renderGallery(MEMORIES);
 
       localPhotosInput.addEventListener("change", (e) => {
         const files = Array.from(e.target.files || []).slice(0, 9);
         if (!files.length) return;
-        const urls = files.map((file) => URL.createObjectURL(file));
-        while (urls.length < 9) {
-          urls.push(makePlaceholderSvg(urls.length + 1));
-        }
-        renderGallery(urls);
+        const items = MEMORIES.map((m, i) => ({
+          label: m.label,
+          caption: m.caption,
+          src: files[i] ? URL.createObjectURL(files[i]) : makePlaceholderSvg(i + 1)
+        }));
+        renderGallery(items);
       });
 
       const AUDIO_SRC = "./perfect.mp3";
