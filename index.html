@@ -33,7 +33,7 @@
     .app {
       max-width: 520px;
       margin: 0 auto;
-      padding: 20px 16px 128px;
+      padding: 20px 16px 132px;
       position: relative;
       z-index: 2;
     }
@@ -59,7 +59,7 @@
     .hero {
       text-align: center;
       color: #fff;
-      padding: 8px 6px 26px;
+      padding: 8px 6px 24px;
     }
 
     .eyebrow {
@@ -143,16 +143,19 @@
       margin-top: 12px;
     }
 
-    .btn-secondary {
-      background: #641729;
-      color: #fff;
-      margin-top: 10px;
-    }
-
     .btn-soft {
       background: #ffe8ed;
       color: var(--accent);
       margin-top: 10px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px dashed rgba(125, 29, 51, 0.45);
+      margin-top: 10px;
+      font-size: 13px;
+      padding: 10px 14px;
     }
 
     .note-box {
@@ -286,17 +289,7 @@
       <p>Every photo flows into the next, holding a piece of my heart. Catch glowing golden petals for surprises.</p>
     </header>
 
-    <section class="gallery" id="gallery">
-      <img src="./photo1.jpg" alt="Memory 1" loading="eager" />
-      <img src="./photo2.jpg" alt="Memory 2" loading="lazy" />
-      <img src="./photo3.jpg" alt="Memory 3" loading="lazy" />
-      <img src="./photo4.jpg" alt="Memory 4" loading="lazy" />
-      <img src="./photo5.jpg" alt="Memory 5" loading="lazy" />
-      <img src="./photo6.jpg" alt="Memory 6" loading="lazy" />
-      <img src="./photo7.jpg" alt="Memory 7" loading="lazy" />
-      <img src="./photo8.jpg" alt="Memory 8" loading="lazy" />
-      <img src="./photo9.jpg" alt="Memory 9" loading="lazy" />
-    </section>
+    <section class="gallery" id="gallery"></section>
 
     <section class="section">
       <div class="section-tag">Music Page</div>
@@ -305,6 +298,11 @@
 
       <button class="btn btn-primary" id="playInPageBtn" type="button">Play In-Page ▶</button>
       <button class="btn btn-soft" id="unlockNoteBtn" type="button">Unlock note ✉</button>
+
+      <label class="btn btn-outline" for="localPhotosInput">
+        Preview 9 photos from device (optional)
+      </label>
+      <input id="localPhotosInput" type="file" accept="image/*" multiple hidden />
 
       <div class="note-box" id="noteBox">
         Starting another new year with you in my corner is my greatest wish. Every moment we share stays close to me.
@@ -329,6 +327,66 @@
 
   <script>
     (() => {
+      // ضع أسماء أو روابط صورك الـ 9 هنا (لو رفعتها في نفس مجلد المستودع خلّيها ./photo1.jpg ... ./photo9.jpg)
+      const PHOTO_SOURCES = [
+        "./photo1.jpg",
+        "./photo2.jpg",
+        "./photo3.jpg",
+        "./photo4.jpg",
+        "./photo5.jpg",
+        "./photo6.jpg",
+        "./photo7.jpg",
+        "./photo8.jpg",
+        "./photo9.jpg"
+      ];
+
+      const gallery = document.getElementById("gallery");
+      const localPhotosInput = document.getElementById("localPhotosInput");
+
+      function makePlaceholderSvg(index) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3b1721"/>
+              <stop offset="100%" stop-color="#7d1d33"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="720" fill="url(#g)"/>
+          <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#fff7f8" font-family="system-ui,sans-serif" font-size="44" font-weight="700">Memory ${index}</text>
+          <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#f4b41a" font-family="system-ui,sans-serif" font-size="24">Upload photo${index}.jpg to repo</text>
+        </svg>`;
+        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+      }
+
+      function renderGallery(sources) {
+        gallery.innerHTML = "";
+        sources.slice(0, 9).forEach((src, i) => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = `Memory ${i + 1}`;
+          img.loading = i === 0 ? "eager" : "lazy";
+          img.addEventListener("error", () => {
+            if (!img.dataset.fallbackApplied) {
+              img.dataset.fallbackApplied = "1";
+              img.src = makePlaceholderSvg(i + 1);
+            }
+          });
+          gallery.appendChild(img);
+        });
+      }
+
+      renderGallery(PHOTO_SOURCES);
+
+      localPhotosInput.addEventListener("change", (e) => {
+        const files = Array.from(e.target.files || []).slice(0, 9);
+        if (!files.length) return;
+        const urls = files.map((file) => URL.createObjectURL(file));
+        while (urls.length < 9) {
+          urls.push(makePlaceholderSvg(urls.length + 1));
+        }
+        renderGallery(urls);
+      });
+
       const AUDIO_SRC = "./perfect.mp3";
       const audio = document.getElementById("bgAudio");
       const toggleBtn = document.getElementById("playerToggle");
@@ -345,13 +403,9 @@
       function setPlayingUI(isPlaying, message) {
         toggleBtn.textContent = isPlaying ? "❚❚" : "▶";
         playInPageBtn.textContent = isPlaying ? "Playing In-Page ❚❚" : "Play In-Page ▶";
-        if (message) {
-          statusEl.textContent = message;
-        } else {
-          statusEl.textContent = isPlaying
-            ? "Playing inside page — Perfect"
-            : "Tap anywhere to start music";
-        }
+        statusEl.textContent = message || (isPlaying
+          ? "Playing inside page — Perfect"
+          : "Tap anywhere to start music");
       }
 
       async function playAudio() {
@@ -360,12 +414,8 @@
           await audio.play();
           setPlayingUI(true);
           removeUnlockListeners();
-        } catch (err) {
-          if (audio.error) {
-            setPlayingUI(false, "Audio file error — check perfect.mp3");
-          } else {
-            setPlayingUI(false, "Tap Play or touch screen to start");
-          }
+        } catch (_) {
+          setPlayingUI(false, audio.error ? "Audio file error — check perfect.mp3" : "Tap Play or touch screen to start");
         }
       }
 
