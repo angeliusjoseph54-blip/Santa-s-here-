@@ -3,257 +3,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aliyah's Love Museum ❤️</title>
-<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-
+<title>Happy New Year ❤️</title>
 <style>
-body {margin:0;font-family:Arial,sans-serif}
-#intro {
-position:fixed;inset:0;z-index:10;
-background:linear-gradient(135deg,#190b18,#71304f);
-color:white;display:flex;flex-direction:column;
-align-items:center;justify-content:center;
-text-align:center;padding:25px;
-}
-#intro h1 {color:#ffb4d5;font-size:30px}
-#intro button {
-background:#ff8fbd;border:0;border-radius:25px;
-padding:16px 30px;font-size:18px;color:#40142d;
-}
-#hint {
-position:fixed;top:12px;left:0;right:0;
-z-index:5;text-align:center;color:white;
-text-shadow:0 2px 5px black;pointer-events:none;
-}
-#controls {
-position:fixed;bottom:20px;left:0;right:0;
-z-index:5;display:flex;justify-content:center;gap:10px;
-}
-#controls button {
-width:55px;height:52px;border:1px solid #ffc0dc;
-border-radius:15px;background:#38182d;
-color:white;font-size:23px;
-}
+  :root {
+    --bg: #1b0d14;
+    --paper: #fff8f3;
+    --crimson: #8f1d2c;
+    --rose: #d95b78;
+    --ink: #2b1820;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #3b1526, var(--bg));
+    font-family: Georgia, "Times New Roman", serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    color: var(--ink);
+  }
+  .book {
+    width: 100%;
+    max-width: 430px;
+    min-height: 660px;
+    background: var(--paper);
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    padding: 26px 22px 84px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(143,29,44,.15);
+  }
+  .page { display: none; animation: fadeIn .35s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Cover */
+  .seal {
+    width: 74px; height: 74px; margin: 46px auto 18px;
+    border-radius: 50%; background: var(--crimson); color: #ffe9ee;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; box-shadow: 0 10px 24px rgba(143,29,44,.35);
+  }
+  .center { text-align: center; }
+  h1 { color: var(--crimson); margin: 10px 0 8px; font-size: 30px; }
+  .sub { color: #6e4754; font-size: 15px; line-height: 1.7; }
+  .open-btn {
+    margin-top: 28px; background: var(--crimson); color: #fff;
+    border: 0; border-radius: 999px; padding: 14px 32px; font-size: 16px; cursor: pointer;
+  }
+
+  /* Letter */
+  .tag { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); font-weight: bold; }
+  h2 { color: var(--crimson); margin: 6px 0 14px; font-size: 24px; }
+  .letter p { line-height: 1.85; font-size: 16px; margin: 0 0 14px; }
+  .hero-photo {
+    width: 100%; height: 240px; object-fit: cover;
+    border-radius: 14px; margin: 12px 0 16px; box-shadow: 0 10px 24px rgba(0,0,0,.14);
+  }
+
+  /* Film Strip */
+  .film { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+  .polaroid {
+    background: #fff; padding: 7px 7px 14px; border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.1);
+  }
+  .polaroid img { width: 100%; height: 135px; object-fit: cover; border-radius: 5px; display: block; }
+  .cap { font-size: 12px; color: #5c3a46; margin-top: 6px; text-align: center; font-style: italic; }
+
+  /* Song Card */
+  .song-box {
+    background: #231119; color: #fff; border-radius: 18px;
+    padding: 22px; margin-top: 16px; text-align: center;
+  }
+  .song-box img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 14px; }
+  .song-link {
+    display: inline-block; margin-top: 12px; background: var(--rose);
+    color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: bold;
+  }
+
+  /* Final Quote */
+  .quote-card {
+    margin-top: 14px; padding: 20px; border-radius: 16px;
+    background: #fceef2; border-left: 4px solid var(--crimson);
+  }
+  .quote-card p { font-size: 18px; line-height: 1.7; color: var(--crimson); margin: 0 0 12px; }
+
+  /* Nav */
+  .nav {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px; background: rgba(255,248,243,.96); border-top: 1px solid rgba(143,29,44,.12);
+  }
+  .nav button {
+    background: var(--crimson); color: #fff; border: 0;
+    border-radius: 10px; padding: 10px 18px; font-size: 14px; cursor: pointer;
+  }
+  .nav button:disabled { opacity: .35; cursor: default; }
+  .dots { font-size: 13px; color: #6e4754; }
 </style>
 </head>
-
 <body>
 
-<div id="intro">
-<h1>❤️ Aliyah's Love Museum ❤️</h1>
-<p>Welcome to our little world.</p>
-<p>Every picture has a memory.<br>
-Every memory has a place in my heart.</p>
-<button onclick="startMuseum()">Enter Our Museum ✨</button>
+<div class="book">
+  <!-- Page 1: Cover -->
+  <section class="page active center">
+    <div class="seal">❤️</div>
+    <div class="tag">Private Keepsake</div>
+    <h1>Happy New Year</h1>
+    <p class="sub">Every photo here is a heartbeat I kept for you,<br>and every page is a promise for the year ahead.</p>
+    <button class="open-btn" onclick="go(1)">Open It ✨</button>
+  </section>
+
+  <!-- Page 2: Letter -->
+  <section class="page letter">
+    <div class="tag">Page 02 • The Letter</div>
+    <h2>Where My Year Begins</h2>
+    <img class="hero-photo" src="https://i.ibb.co/vxg3tHDP/Snapchat-398125916.jpg" alt="Memory 1">
+    <p>Out of every day that passed, the ones with you are the only ones I never want to edit or forget.</p>
+    <p>If I could wrap one feeling for the new year, it would be the calm of knowing I still get to choose you.</p>
+  </section>
+
+  <!-- Page 3: Film Strip (Photos 2 to 7) -->
+  <section class="page">
+    <div class="tag">Page 03 • Favorite Person</div>
+    <h2>Frames I Replay</h2>
+    <div class="film">
+      <div class="polaroid"><img src="https://i.ibb.co/mFCD8mXm/Snapchat-1029326169.jpg" alt=""><div class="cap">Still my favorite view.</div></div>
+      <div class="polaroid"><img src="https://i.ibb.co/TxXFxFTW/Snapchat-1088918405.jpg" alt=""><div class="cap">Where time slows down.</div></div>
+      <div class="polaroid"><img src="https://i.ibb.co/Qj6dLzBd/file-0000000038a882109c90ba886dfee0ca.png" alt=""><div class="cap">Soft light, softer us.</div></div>
+      <div class="polaroid"><img src="https://i.ibb.co/ymCzQ2sn/IMG-20261130-070159-160.jpg" alt=""><div class="cap">A memory worth keeping.</div></div>
+      <div class="polaroid"><img src="https://i.ibb.co/hxzgB99m/IMG-20261130-070140-382.jpg" alt=""><div class="cap">Home in one frame.</div></div>
+      <div class="polaroid"><img src="https://i.ibb.co/nTh9cx7/Snapchat-1025518812.jpg" alt=""><div class="cap">Always you.</div></div>
+    </div>
+  </section>
+
+  <!-- Page 4: Song & Extra Memories (Photos 8 to 11) -->
+  <section class="page">
+    <div class="tag">Page 04 • Our Soundtrack</div>
+    <h2>Play This While You Read</h2>
+    <div class="song-box">
+      <img src="https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" alt="New Memory">
+      <div><strong>Our New Chapter</strong></div>
+      <div style="font-size:13px;opacity:.8;margin-top:4px;">Tap below to open your song on YouTube</div>
+      <a class="song-link" href="https://www.youtube.com/results?search_query=romantic+song" target="_blank" rel="noopener">CLICK HERE TO LISTEN</a>
+    </div>
+    <div class="film" style="margin-top:14px;">
+      <div class="polaroid"><img src="https://i.ibb.co/sdB9qMwQ/Snapchat-98288309.jpg" alt=""><div class="cap">Closer every day.</div></div>
+      <div class="polaroid"><img src="https://i.ibb.co/xKzr2MJQ/Snapchat-445567521.jpg" alt=""><div class="cap">My favorite detour.</div></div>
+      <div class="polaroid"><img src="https://i.ibb.co/1Yvrk5hc/Snapchat-747193950.jpg" alt=""><div class="cap">Worth every mile.</div></div>
+      <div class="polaroid"><img src="https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" alt=""><div class="cap">And still counting.</div></div>
+    </div>
+  </section>
+
+  <!-- Page 5: Ending -->
+  <section class="page">
+    <div class="tag">Page 05 • Final Note</div>
+    <h2>No Map Needed</h2>
+    <div class="quote-card">
+      <p>“Do you have a map? Because even in a crowded room, my eyes still lose their way back to you.”</p>
+      <div class="sub">Here’s to every road we haven’t taken yet — happy new year, my love. ❤️</div>
+    </div>
+  </section>
+
+  <div class="nav">
+    <button id="prevBtn" onclick="go(current - 1)" disabled>Prev</button>
+    <span class="dots" id="counter">1 / 5</span>
+    <button id="nextBtn" onclick="go(current + 1)">Next</button>
+  </div>
 </div>
-
-<div id="hint">Drag to look around • Use arrows to walk</div>
-
-<div id="controls">
-<button onclick="move(1)">↑</button>
-<button onclick="move(-1)">↓</button>
-<button onclick="move(2)">←</button>
-<button onclick="move(3)">→</button>
-</div>
-
-<a-scene
-background="color: #160d18"
-renderer="antialias: true">
-
-<a-assets>
-<img id="photo1" crossorigin="anonymous" src="https://i.ibb.co/vxg3tHDP/Snapchat-398125916.jpg">
-<img id="photo2" crossorigin="anonymous" src="https://i.ibb.co/mFCD8mXm/Snapchat-1029326169.jpg">
-<img id="photo3" crossorigin="anonymous" src="https://i.ibb.co/TxXFxFTW/Snapchat-1088918405.jpg">
-<img id="photo4" crossorigin="anonymous" src="https://i.ibb.co/Qj6dLzBd/file-0000000038a882109c90ba886dfee0ca.png">
-<img id="photo5" crossorigin="anonymous" src="https://i.ibb.co/ymCzQ2sn/IMG-20261130-070159-160.jpg">
-<img id="photo6" crossorigin="anonymous" src="https://i.ibb.co/hxzgB99m/IMG-20261130-070140-382.jpg">
-<img id="photo7" crossorigin="anonymous" src="https://i.ibb.co/nTh9cx7/Snapchat-1025518812.jpg">
-<img id="photo8" crossorigin="anonymous" src="https://i.ibb.co/sdB9qMwQ/Snapchat-98288309.jpg">
-<img id="photo9" crossorigin="anonymous" src="https://i.ibb.co/xKzr2MJQ/Snapchat-445567521.jpg">
-<img id="photo10" crossorigin="anonymous" src="https://i.ibb.co/1Yvrk5hc/Snapchat-747193950.jpg">
-<img id="photo11" crossorigin="anonymous" src="https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png">
-</a-assets>
-
-<!-- Floor and ceiling -->
-<a-plane rotation="-90 0 0" width="10" height="32"
-position="0 0 -8" color="#392536"></a-plane>
-
-<a-plane rotation="90 0 0" width="10" height="32"
-position="0 6 -8" color="#211421"></a-plane>
-
-<!-- Walls -->
-<a-box position="-5 3 -8" width=".3" height="6" depth="32" color="#512d48"></a-box>
-<a-box position="5 3 -8" width=".3" height="6" depth="32" color="#512d48"></a-box>
-<a-box position="0 3 8" width="10" height="6" depth=".3" color="#512d48"></a-box>
-<a-box position="0 3 -24" width="10" height="6" depth=".3" color="#512d48"></a-box>
-
-<!-- Lights -->
-<a-light type="ambient" color="#e8b6d0" intensity="0.8"></a-light>
-<a-light type="point" position="0 5 2" color="#ff9fc9" intensity="1.5"></a-light>
-<a-light type="point" position="0 5 -7" color="#ff9fc9" intensity="1.5"></a-light>
-<a-light type="point" position="0 5 -16" color="#ff9fc9" intensity="1.5"></a-light>
-
-<!-- Museum title -->
-<a-text value="OUR LITTLE STORY"
-position="0 4.8 7.7" align="center"
-color="#ffd2e7" width="8"></a-text>
-
-<!-- LEFT WALL: FIVE PHOTOS -->
-
-<a-plane position="-4.87 2.8 4" rotation="0 90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="-4.82 2.8 4" rotation="0 90 0"
-width="2" height="2.5" material="src: #photo1; shader: flat"></a-plane>
-<a-text value="Our first memories"
-position="-4.78 1.25 4" rotation="0 90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
-
-<a-plane position="-4.87 2.8 -2" rotation="0 90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="-4.82 2.8 -2" rotation="0 90 0"
-width="2" height="2.5" material="src: #photo2; shader: flat"></a-plane>
-<a-text value="Beautiful moments"
-position="-4.78 1.25 -2" rotation="0 90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
-
-<a-plane position="-4.87 2.8 -8" rotation="0 90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="-4.82 2.8 -8" rotation="0 90 0"
-width="2" height="2.5" material="src: #photo3; shader: flat"></a-plane>
-<a-text value="You and Me"
-position="-4.78 1.25 -8" rotation="0 90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
-
-<a-plane position="-4.87 2.8 -14" rotation="0 90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="-4.82 2.8 -14" rotation="0 90 0"
-width="2" height="2.5" material="src: #photo4; shader: flat"></a-plane>
-<a-text value="Sweet memories"
-position="-4.78 1.25 -14" rotation="0 90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
-
-<a-plane position="-4.87 2.8 -20" rotation="0 90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="-4.82 2.8 -20" rotation="0 90 0"
-width="2" height="2.5" material="src: #photo5; shader: flat"></a-plane>
-<a-text value="Forever together"
-position="-4.78 1.25 -20" rotation="0 90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
-
-<!-- RIGHT WALL: FIVE PHOTOS -->
-
-<a-plane position="4.87 2.8 4" rotation="0 -90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="4.82 2.8 4" rotation="0 -90 0"
-width="2" height="2.5" material="src: #photo6; shader: flat"></a-plane>
-<a-text value="My favorite person"
-position="4.78 1.25 4" rotation="0 -90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
-
-<a-plane position="4.87 2.8 -2" rotation="0 -90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="4.82 2.8 -2" rotation="0 -90 0"
-width="2" height="2.5" material="src: #photo7; shader: flat"></a-plane>
-<a-text value="Special moments"
-position="4.78 1.25 -2" rotation="0 -90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
-
-<a-plane position="4.87 2.8 -8" rotation="0 -90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="4.82 2.8 -8" rotation="0 -90 0"
-width="2" height="2.5" material="src: #photo8; shader: flat"></a-plane>
-<a-text value="Our happiness"
-position="4.78 1.25 -8" rotation="0 -90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
-
-<a-plane position="4.87 2.8 -14" rotation="0 -90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="4.82 2.8 -14" rotation="0 -90 0"
-width="2" height="2.5" material="src: #photo9; shader: flat"></a-plane>
-<a-text value="A beautiful story"
-position="4.78 1.25 -14" rotation="0 -90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
-
-<a-plane position="4.87 2.8 -20" rotation="0 -90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="4.82 2.8 -20" rotation="0 -90 0"
-width="2" height="2.5" material="src: #photo10; shader: flat"></a-plane>
-<a-text value="My favorite memories"
-position="4.78 1.25 -20" rotation="0 -90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
-
-<!-- EXTRA PHOTO ON BACK WALL -->
-<a-plane position="-3.4 2.8 -23.72" rotation="0 0 0"
-width="2.1" height="2.5" color="#d9a5b8"></a-plane>
-<a-plane position="-3.4 2.8 -23.62" rotation="0 0 0"
-width="1.8" height="2.2" material="src: #photo11; shader: flat"></a-plane>
-<a-text value="New memory ✨"
-position="-3.4 1.45 -23.62" rotation="0 0 0"
-align="center" color="#ffd2e7" width="2.8"></a-text>
-
-<!-- Final message room -->
-<a-text value="A SPECIAL MESSAGE FOR ALIYAH"
-position="0 4 -22.7" align="center"
-color="#ffd2e7" width="8"></a-text>
-
-<a-box position="0 2 -23.5"
-width="4.5" height="2.7" depth=".2"
-color="#6d3555"></a-box>
-
-<a-text value="You make my world beautiful."
-position="0 2.4 -23.35" align="center"
-color="white" width="5"></a-text>
-
-<a-text value="I love you and miss you so much. ❤️"
-position="0 1.7 -23.35" align="center"
-color="#ffb8d6" width="4.5"></a-text>
-
-<a-text value="Since November 28, 2026"
-position="0 1.1 -23.35" align="center"
-color="white" width="3.5"></a-text>
-
-<!-- Camera -->
-<a-entity id="cameraRig" position="0 1.7 6">
-<a-camera look-controls="touchEnabled: true"
-wasd-controls-enabled="false"></a-camera>
-</a-entity>
-
-</a-scene>
 
 <script>
-function startMuseum() {
-document.getElementById('intro').style.display='none';
-}
-
-function move(direction) {
-const rig = document.getElementById('cameraRig');
-const camera = rig.querySelector('a-camera');
-const rotation = camera.object3D.rotation.y;
-
-let x=0,z=0;
-
-if(direction===1) {
-x=-Math.sin(rotation);
-z=-Math.cos(rotation);
-}
-if(direction===-1) {
-x=Math.sin(rotation);
-z=Math.cos(rotation);
-}
-if(direction===2) {
-x=-Math.cos(rotation);
-z=Math.sin(rotation);
-}
-if(direction===3) {
-x=Math.cos(rotation);
-z=-Math.sin(rotation);
-}
-
-const p=rig.object3D.position;
-p.x=Math.max(-4,Math.min(4,p.x+x));
-p.z=Math.max(-23,Math.min(7,p.z+z));
-}
+  const pages = document.querySelectorAll('.page');
+  let current = 0;
+  function go(index) {
+    if (index < 0 || index >= pages.length) return;
+    pages[current].classList.remove('active');
+    current = index;
+    pages[current].classList.add('active');
+    document.getElementById('counter').textContent = `${current + 1} / ${pages.length}`;
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === pages.length - 1;
+  }
 </script>
-
 </body>
 </html>
