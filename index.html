@@ -115,7 +115,7 @@
     .hero h1 { font-size: 33px; margin-bottom: 10px; }
     .hero p { color: #f6e7ec; font-size: 15px; line-height: 1.65; }
 
-    /* Seamless vertical photo stream with vertical book-page flip effect */
+    /* Seamless vertical photo stream with kinetic page-flip motion */
     #pages {
       display: flex;
       flex-direction: column;
@@ -131,27 +131,26 @@
       background: #fff;
       border: 0;
       border-radius: 0;
-      box-shadow: none;
+      box-shadow: 0 10px 26px rgba(29, 13, 19, calc(0.04 + var(--fold, 0) * 0.16));
       position: relative;
       transform-origin: top center;
       transform-style: preserve-3d;
       will-change: transform, opacity;
-      transition: transform 0.16s ease-out, opacity 0.16s ease-out;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease-out;
     }
-    /* Paper crease & shadow along the top edge as each page flips down */
     .page::before {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
       top: 0;
-      height: 44px;
+      height: 48px;
       pointer-events: none;
       z-index: 12;
       background: linear-gradient(
         180deg,
-        rgba(29, 13, 19, calc(0.08 + var(--fold, 0) * 0.34)) 0%,
-        rgba(255, 255, 255, calc(var(--fold, 0) * 0.16)) 24%,
+        rgba(29, 13, 19, calc(0.08 + var(--fold, 0) * 0.36)) 0%,
+        rgba(255, 255, 255, calc(var(--fold, 0) * 0.18)) 24%,
         rgba(29, 13, 19, 0) 100%
       );
     }
@@ -163,6 +162,8 @@
       padding: 0;
       border-radius: 0;
       background: #efe6ea;
+      transform: scale(calc(1 + var(--zoom, 0) * 0.04));
+      transition: transform 0.22s ease-out;
     }
     .page-caption-wrap {
       padding: 14px 18px 16px;
@@ -233,7 +234,6 @@
     }
     .final-note.glow { box-shadow: inset 0 0 0 2px rgba(255, 209, 102, 0.85); }
 
-    /* Mini floating player that stays active while scrolling photos */
     .mini-player {
       position: fixed;
       bottom: 12px;
@@ -279,7 +279,7 @@
   <main class="phone">
     <header class="hero">
       <div class="topbar">
-        <div class="stage-pill" id="stage-pill">🌹 Stage 1 — Red Roses</div>
+        <div class="stage-pill" id="stage-pill">🌹🌼🤍 All Roses</div>
         <div class="wish-pill" id="wish-pill">✨ Wishes: 0</div>
       </div>
       <div class="kicker">PRIVATE KEEPSAKE</div>
@@ -289,7 +289,7 @@
 
     <section id="pages"></section>
 
-    <section class="media-box" data-stage="white">
+    <section class="media-box">
       <div class="page-num"><span>Music Page</span></div>
       <h2>Perfect — Ed Sheeran</h2>
       <p class="caption">Plays directly inside the page with zero YouTube redirects from <code>perfect.mp3</code>.</p>
@@ -297,7 +297,7 @@
       <a class="btn" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener">Optional YouTube Link</a>
     </section>
 
-    <section class="final-note" id="final-note" data-stage="white">
+    <section class="final-note" id="final-note">
       <div class="page-num"><span>Closing Note</span></div>
       <p class="caption">Happy New Year to my favorite person. Here’s to another year of memories together.</p>
     </section>
@@ -323,22 +323,19 @@
     const AUDIO_SRC = "./perfect.mp3";
 
     const photos = [
-      { stage: "red",    text: "From the very first look, you turned ordinary days into something I never wanted to end.", whisper: "Secret #1: My heart skipped the second I knew this year had you.", src: "https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" },
-      { stage: "red",    text: "Every second with you feels rare—like a memory my heart saved in gold.", whisper: "Secret #2: I still replay this moment whenever I miss you.", src: "https://i.ibb.co/20JPmcVt/file-00000000e5d89210ba41f11abab79486.png" },
-      { stage: "red",    text: "Your smile is still the easiest way to quiet every storm inside me.", whisper: "Secret #3: One laugh from you beats every plan I ever made.", src: "https://i.ibb.co/TMKfsvxR/file-00000000ae409210895362066ff226ac.png" },
-      { stage: "yellow", text: "Golden days, warm laughs, and a feeling that stays long after the moment passes.", whisper: "Secret #4: Sunlight always looks warmer next to you.", src: "https://i.ibb.co/gZ3wHN78/IMG-20261027-WA0068.jpg" },
-      { stage: "yellow", text: "It’s always the tiny details with you that end up meaning the whole world.", whisper: "Secret #5: You make even silence feel like a conversation.", src: "https://i.ibb.co/tTy8FS7j/Snapchat-2012574190.jpg" },
-      { stage: "yellow", text: "No matter where the road goes, my favorite destination is right next to you.", whisper: "Secret #6: Every detour was worth it for this view.", src: "https://i.ibb.co/0pQCj8zp/file-00000000b2c09210a6ed4b28406ec541.png" },
-      { stage: "white",  text: "In a noisy world, being close to you is the calmest peace I know.", whisper: "Secret #7: You are my favorite safe place.", src: "https://i.ibb.co/Z61MQk09/Snapchat-1032778956.jpg" },
-      { stage: "white",  text: "Out of everything I’ve seen this year, you are still my favorite view.", whisper: "Secret #8: No filter ever needed.", src: "https://i.ibb.co/rKNDhPC8/Snapchat-1949011620.jpg" },
-      { stage: "white",  text: "Walking into the new year with you in my heart is already my greatest wish.", whisper: "Secret #9: Here’s to every sunrise ahead of us.", src: "https://i.ibb.co/0Vn2hmSd/Snapchat-1702303352.jpg" }
+      { text: "From the very first look, you turned ordinary days into something I never wanted to end.", whisper: "Secret #1: My heart skipped the second I knew this year had you.", src: "https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" },
+      { text: "Every second with you feels rare—like a memory my heart saved in gold.", whisper: "Secret #2: I still replay this moment whenever I miss you.", src: "https://i.ibb.co/20JPmcVt/file-00000000e5d89210ba41f11abab79486.png" },
+      { text: "Your smile is still the easiest way to quiet every storm inside me.", whisper: "Secret #3: One laugh from you beats every plan I ever made.", src: "https://i.ibb.co/TMKfsvxR/file-00000000ae409210895362066ff226ac.png" },
+      { text: "No matter where the road goes, my favorite destination is right next to you.", whisper: "Secret #4: Every detour was worth it for this view.", src: "https://i.ibb.co/0pQCj8zp/file-00000000b2c09210a6ed4b28406ec541.png" },
+      { text: "In a noisy world, being close to you is the calmest peace I know.", whisper: "Secret #5: You are my favorite safe place.", src: "https://i.ibb.co/Z61MQk09/Snapchat-1032778956.jpg" },
+      { text: "Out of everything I’ve seen this year, you are still my favorite view.", whisper: "Secret #6: No filter ever needed.", src: "https://i.ibb.co/rKNDhPC8/Snapchat-1949011620.jpg" },
+      { text: "Walking into the new year with you in my heart is already my greatest wish.", whisper: "Secret #7: Here’s to every sunrise ahead of us.", src: "https://i.ibb.co/0Vn2hmSd/Snapchat-1702303352.jpg" }
     ];
 
     const pagesContainer = document.getElementById("pages");
     photos.forEach((p, i) => {
       const article = document.createElement("article");
       article.className = "page";
-      article.dataset.stage = p.stage;
       article.innerHTML = `
         <img src="${p.src}" alt="Memory ${i + 1}" loading="lazy" />
         <div class="page-caption-wrap">
@@ -353,39 +350,60 @@
       pagesContainer.appendChild(article);
     });
 
-    // Vertical book-page flip effect driven by normal scrolling
+    // Kinetic page-flip motion driven by normal scrolling
     const pageEls = Array.from(document.querySelectorAll("#pages .page"));
+    let lastScrollY = window.scrollY || 0;
+    let scrollVelocity = 0;
     let flipRaf = null;
 
     function updatePageFlips() {
       const vh = window.innerHeight || 800;
-      pageEls.forEach((page) => {
+      const currentY = window.scrollY || 0;
+      const delta = currentY - lastScrollY;
+      lastScrollY = currentY;
+      scrollVelocity = scrollVelocity * 0.72 + Math.max(-18, Math.min(18, delta)) * 0.28;
+
+      pageEls.forEach((page, i) => {
         const rect = page.getBoundingClientRect();
-        // Progress: -1 when entering from bottom, 0 near top/center, +1 as it folds up past top
+        const dirSign = i % 2 === 0 ? 1 : -1;
         let fold = 0;
         let rotateX = 0;
+        let rotateZ = scrollVelocity * 0.14 * dirSign;
+        let translateY = 0;
         let scale = 1;
         let opacity = 1;
+        let zoom = 0;
 
         if (rect.top < vh * 0.25 && rect.bottom > 0) {
           const pastTop = Math.max(0, (vh * 0.25 - rect.top) / Math.max(180, rect.height * 0.55));
           fold = Math.min(1, pastTop);
-          rotateX = fold * 14;
-          scale = 1 - fold * 0.035;
-          opacity = 1 - fold * 0.14;
-        } else if (rect.top >= vh * 0.88) {
-          const enter = Math.min(1, (rect.top - vh * 0.88) / (vh * 0.25));
-          fold = enter * 0.5;
-          rotateX = -enter * 8;
-          scale = 1 - enter * 0.02;
-          opacity = 1 - enter * 0.1;
+          rotateX = fold * 18;
+          translateY = -fold * 12;
+          scale = 1 - fold * 0.045;
+          opacity = 1 - fold * 0.16;
+        } else if (rect.top >= vh * 0.85) {
+          const enter = Math.min(1, (rect.top - vh * 0.85) / (vh * 0.28));
+          fold = enter * 0.65;
+          rotateX = -enter * 13;
+          translateY = enter * 14;
+          scale = 1 - enter * 0.03;
+          opacity = 1 - enter * 0.14;
+        } else {
+          const centerDist = Math.abs((rect.top + rect.height * 0.5) - vh * 0.5) / (vh * 0.5);
+          zoom = Math.max(0, 1 - Math.min(1, centerDist));
         }
 
         page.style.setProperty("--fold", fold.toFixed(3));
-        page.style.transform = `rotateX(${rotateX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        page.style.setProperty("--zoom", zoom.toFixed(3));
+        page.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) rotateX(${rotateX.toFixed(2)}deg) rotateZ(${rotateZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
         page.style.opacity = opacity.toFixed(3);
       });
-      flipRaf = null;
+
+      if (Math.abs(scrollVelocity) > 0.25) {
+        flipRaf = requestAnimationFrame(updatePageFlips);
+      } else {
+        flipRaf = null;
+      }
     }
 
     function scheduleFlipUpdate() {
@@ -404,11 +422,11 @@
         const open = box.style.display === "block";
         box.style.display = open ? "none" : "block";
         btn.textContent = open ? "Unlock note ✉️" : "Hide note ✨";
-        if (!open) burstPetals(8);
+        if (!open) burstPetals(9);
       });
     });
 
-    // In-page audio controller (never forces YouTube redirect)
+    // In-page audio controller
     const audio = document.getElementById("bg-audio");
     const miniPlay = document.getElementById("mini-play");
     const boxPlay = document.getElementById("box-play-btn");
@@ -472,34 +490,15 @@
       </svg>
     `;
 
-    const stageConfig = {
-      red:    { emoji: "🌹", label: "Stage 1 — Red Roses",    svg: roseSvg("#c9184a", "#7f1d2d"), duration: 6400, interval: 380, drift: 18,  rot: 150, bg: "rgba(127, 29, 45, 0.92)" },
-      yellow: { emoji: "🌼", label: "Stage 2 — Yellow Roses", svg: roseSvg("#f4b400", "#a66b00"), duration: 5000, interval: 310, drift: 42,  rot: 260, bg: "rgba(146, 102, 12, 0.94)" },
-      white:  { emoji: "🤍", label: "Stage 3 — White Roses",  svg: roseSvg("#fffdf9", "#c8b8be"), duration: 8200, interval: 520, drift: -22, rot: 110, bg: "rgba(65, 58, 66, 0.92)" }
-    };
+    const roseTypes = [
+      { svg: roseSvg("#c9184a", "#7f1d2d"), duration: 6400, drift: 22,  rot: 170 },
+      { svg: roseSvg("#f4b400", "#a66b00"), duration: 5400, drift: 38,  rot: 240 },
+      { svg: roseSvg("#fffdf9", "#c8b8be"), duration: 7600, drift: -24, rot: 130 }
+    ];
 
-    let currentStage = "red";
     let wishesCount = 0;
-    const pill = document.getElementById("stage-pill");
     const wishPill = document.getElementById("wish-pill");
     const layer = document.getElementById("petals-layer");
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const next = entry.target.dataset.stage;
-          if (next && next !== currentStage) {
-            currentStage = next;
-            const cfg = stageConfig[next];
-            pill.textContent = `${cfg.emoji} ${cfg.label}`;
-            pill.style.background = cfg.bg;
-            restartSpawner();
-          }
-        }
-      });
-    }, { threshold: 0.45 });
-
-    document.querySelectorAll("[data-stage]").forEach((el) => observer.observe(el));
 
     const secretNotes = [
       "✨ Lucky petal #1: Every year feels brighter just because you’re in it.",
@@ -516,13 +515,14 @@
     const toastText = document.getElementById("secret-text");
     document.getElementById("secret-close").addEventListener("click", () => { toast.style.display = "none"; });
 
-    function spawnPetal(forceLucky = false) {
-      const cfg = stageConfig[currentStage];
+    function spawnPetal(forceTypeIndex = null, forceLucky = false) {
+      const typeIdx = forceTypeIndex !== null ? forceTypeIndex : (petalCounter % 3);
+      const cfg = roseTypes[typeIdx];
       const petal = document.createElement("div");
       petal.className = "petal";
 
       petalCounter++;
-      const isLucky = forceLucky || petalCounter % 12 === 0;
+      const isLucky = forceLucky || petalCounter % 15 === 0;
 
       const size = isLucky ? 36 : 20 + Math.random() * 14;
       petal.style.width = `${size}px`;
@@ -533,7 +533,7 @@
       petal.style.setProperty("--drift", `${dir * (cfg.drift * (0.7 + Math.random() * 0.6))}px`);
       petal.style.setProperty("--rot", `${dir * cfg.rot}deg`);
 
-      const dur = cfg.duration + (Math.random() * 1400 - 700);
+      const dur = cfg.duration + (Math.random() * 1200 - 600);
       petal.style.animationDuration = `${dur}ms`;
 
       if (isLucky) {
@@ -546,7 +546,7 @@
           toastText.textContent = secretNotes[secretIdx % secretNotes.length];
           secretIdx++;
           toast.style.display = "block";
-          burstPetals(14);
+          burstPetals(9);
           petal.remove();
         }, { once: true });
       } else {
@@ -557,18 +557,21 @@
       setTimeout(() => petal.remove(), dur + 250);
     }
 
-    function burstPetals(count = 20) {
+    function burstPetals(count = 9) {
       for (let i = 0; i < count; i++) {
-        setTimeout(() => spawnPetal(false), i * 45);
+        setTimeout(() => spawnPetal(i % 3, false), i * 50);
       }
     }
 
-    let spawnerId = null;
-    function restartSpawner() {
-      if (spawnerId) clearInterval(spawnerId);
-      spawnPetal(false);
-      spawnerId = setInterval(() => spawnPetal(false), stageConfig[currentStage].interval);
+    // Spawn all three rose colors together simultaneously
+    function spawnAllThreeRoses() {
+      spawnPetal(0, false);
+      spawnPetal(1, false);
+      spawnPetal(2, false);
     }
+
+    spawnAllThreeRoses();
+    setInterval(spawnAllThreeRoses, 950);
 
     const musicBox = document.querySelector(".media-box");
     let musicBurstDone = false;
@@ -577,7 +580,7 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting && !musicBurstDone) {
             musicBurstDone = true;
-            burstPetals(24);
+            burstPetals(18);
           }
         });
       }, { threshold: 0.5 }).observe(musicBox);
@@ -591,8 +594,6 @@
         });
       }, { threshold: 0.6 }).observe(finalNote);
     }
-
-    restartSpawner();
   </script>
 </body>
 </html>
