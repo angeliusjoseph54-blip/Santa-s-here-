@@ -115,6 +115,26 @@
     .hero h1 { font-size: 33px; margin-bottom: 10px; }
     .hero p { color: #f6e7ec; font-size: 15px; line-height: 1.65; }
 
+    .hero-audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 209, 102, 0.75);
+      background: #ffd166;
+      color: #2b141c;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      z-index: 55;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      transition: transform 0.15s ease;
+    }
+    .hero-audio-btn:active { transform: scale(0.97); }
+
     /* Seamless vertical photo stream with kinetic page-flip motion */
     #pages {
       display: flex;
@@ -285,6 +305,7 @@
       <div class="kicker">PRIVATE KEEPSAKE</div>
       <h1>Happy New Year</h1>
       <p>Every photo flows into the next like turning pages, holding a piece of my heart. Catch glowing golden petals for surprises ✨</p>
+      <button class="hero-audio-btn" id="top-play-btn" type="button">Tap Here ▶</button>
     </header>
 
     <section id="pages"></section>
@@ -293,7 +314,6 @@
       <div class="page-num"><span>Music Page</span></div>
       <h2>Perfect — Ed Sheeran</h2>
       <p class="caption">Plays directly inside the page with zero YouTube redirects from <code>perfect.mp3</code>.</p>
-      <button class="btn" id="box-play-btn" type="button">Play In-Page ▶</button>
       <a class="btn" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener">Optional YouTube Link</a>
     </section>
 
@@ -332,7 +352,6 @@
       { text: "Walking into the new year with you in my heart is already my greatest wish.", whisper: "Here’s to every sunrise ahead of us.", src: "https://i.ibb.co/0Vn2hmSd/Snapchat-1702303352.jpg" }
     ];
 
-    // New order: [6, 3, 5, 1, 4, 2, 7] (1-based)
     const order = [6, 3, 5, 1, 4, 2, 7];
     const photos = order.map((n, idx) => {
       const base = originalPhotos[n - 1];
@@ -360,7 +379,6 @@
       pagesContainer.appendChild(article);
     });
 
-    // Kinetic page-flip motion driven by normal scrolling
     const pageEls = Array.from(document.querySelectorAll("#pages .page"));
     let lastScrollY = window.scrollY || 0;
     let scrollVelocity = 0;
@@ -436,10 +454,9 @@
       });
     });
 
-    // In-page audio controller
     const audio = document.getElementById("bg-audio");
     const miniPlay = document.getElementById("mini-play");
-    const boxPlay = document.getElementById("box-play-btn");
+    const topPlay = document.getElementById("top-play-btn");
     const miniStatus = document.getElementById("mini-status");
     const miniFill = document.getElementById("mini-fill");
     let userPaused = false;
@@ -449,15 +466,19 @@
       audio.loop = true;
     }
 
+    function syncAudioButtons(isPlaying) {
+      miniPlay.textContent = isPlaying ? "❚❚" : "▶";
+      topPlay.textContent = isPlaying ? "Playing ❚❚" : "Tap Here ▶";
+      miniStatus.textContent = isPlaying ? "Playing while you scroll" : "Paused";
+    }
+
     async function startAudioIfPossible() {
       if (!AUDIO_SRC || userPaused || !audio.paused) return;
       try {
         await audio.play();
-        miniPlay.textContent = "❚❚";
-        boxPlay.textContent = "Pause In-Page ❚❚";
-        miniStatus.textContent = "Playing while you scroll";
+        syncAudioButtons(true);
       } catch {
-        miniStatus.textContent = "Tap ▶ to start audio";
+        miniStatus.textContent = "Tap Here to start audio";
       }
     }
 
@@ -472,9 +493,7 @@
       } else {
         userPaused = true;
         audio.pause();
-        miniPlay.textContent = "▶";
-        boxPlay.textContent = "Play In-Page ▶";
-        miniStatus.textContent = "Paused";
+        syncAudioButtons(false);
       }
     }
 
@@ -484,7 +503,7 @@
     });
 
     miniPlay.addEventListener("click", toggleAudio);
-    boxPlay.addEventListener("click", toggleAudio);
+    topPlay.addEventListener("click", toggleAudio);
     audio.addEventListener("timeupdate", () => {
       if (!audio.duration) return;
       miniFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
@@ -573,7 +592,6 @@
       }
     }
 
-    // Spawn all three rose colors together simultaneously
     function spawnAllThreeRoses() {
       spawnPetal(0, false);
       spawnPetal(1, false);
