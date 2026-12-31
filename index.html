@@ -31,6 +31,7 @@
       min-height: 100vh;
       position: relative;
       box-shadow: 0 20px 60px rgba(0,0,0,.45);
+      padding-bottom: 84px;
     }
 
     /* Falling petals layer IN FRONT of photos & cards */
@@ -66,22 +67,13 @@
       filter: drop-shadow(0 4px 8px rgba(0,0,0,.18));
     }
     @keyframes fall {
-      0% {
-        transform: translate3d(0, -44px, 0) rotate(0deg) scale(0.95);
-        opacity: 0;
-      }
+      0% { transform: translate3d(0, -44px, 0) rotate(0deg) scale(0.95); opacity: 0; }
       12% { opacity: 0.95; }
-      50% {
-        transform: translate3d(var(--drift, 20px), 52vh, 0) rotate(var(--rot, 180deg)) scale(1.06);
-      }
+      50% { transform: translate3d(var(--drift, 20px), 52vh, 0) rotate(var(--rot, 180deg)) scale(1.06); }
       88% { opacity: 0.9; }
-      100% {
-        transform: translate3d(calc(var(--drift, 20px) * -0.6), 108vh, 0) rotate(calc(var(--rot, 180deg) * 1.9)) scale(0.92);
-        opacity: 0;
-      }
+      100% { transform: translate3d(calc(var(--drift, 20px) * -0.6), 108vh, 0) rotate(calc(var(--rot, 180deg) * 1.9)) scale(0.92); opacity: 0; }
     }
 
-    /* Stage pill + wishes counter */
     .topbar {
       position: sticky;
       top: 12px;
@@ -103,9 +95,7 @@
       transition: background 0.35s ease, transform 0.25s ease;
       white-space: nowrap;
     }
-    .stage-pill {
-      background: rgba(127, 29, 45, 0.92);
-    }
+    .stage-pill { background: rgba(127, 29, 45, 0.92); }
     .wish-pill {
       background: rgba(43, 20, 28, 0.88);
       border: 1px solid rgba(255, 209, 102, 0.45);
@@ -114,38 +104,52 @@
 
     .hero {
       text-align: center;
-      padding: 54px 22px 42px;
+      padding: 50px 22px 34px;
       background: linear-gradient(180deg, #3b111d 0%, var(--card) 100%);
       color: #fff;
       position: relative;
       z-index: 10;
     }
-    .kicker {
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #f6dbe3;
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
+    .kicker { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #f6dbe3; margin-bottom: 10px; font-weight: 700; }
     .hero h1 { font-size: 33px; margin-bottom: 10px; }
     .hero p { color: #f6e7ec; font-size: 15px; line-height: 1.65; }
 
-    .page, .media-box, .final-note {
+    /* Seamless connected photo stream (zero gaps between photos) */
+    #pages {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 0;
+      padding: 0;
       position: relative;
       z-index: 10;
-      margin: 18px 14px;
-      padding: 20px 18px;
+    }
+    .page {
+      margin: 0;
+      padding: 0;
       background: #fff;
-      border-radius: 22px;
-      box-shadow: 0 10px 28px rgba(43, 20, 28, 0.08);
-      border: 1px solid rgba(127, 29, 45, 0.12);
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .page img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      background: #efe6ea;
+    }
+    .page-caption-wrap {
+      padding: 14px 18px 16px;
+      background: #fff;
     }
     .page-num {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--accent);
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -160,25 +164,12 @@
       border-radius: 999px;
       cursor: pointer;
     }
-    .page img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 16px;
-      display: block;
-      margin-bottom: 12px;
-      background: #efe6ea;
-    }
-    .caption {
-      font-size: 15px;
-      line-height: 1.75;
-      color: var(--ink);
-    }
+    .caption { font-size: 15px; line-height: 1.75; color: var(--ink); }
     .whisper {
       display: none;
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 14px;
+      border-radius: 12px;
       background: #fff8e7;
       border: 1px dashed rgba(182, 124, 0, 0.45);
       color: #5c3b00;
@@ -187,18 +178,19 @@
     }
 
     .media-box, .final-note {
+      position: relative;
+      z-index: 10;
+      margin: 0;
+      padding: 28px 18px;
+      background: #fff;
       text-align: center;
-      margin-bottom: 24px;
-      border-color: rgba(127, 29, 45, 0.16);
+      border-top: 1px solid rgba(127, 29, 45, 0.12);
     }
-    .media-box h2 {
-      font-size: 21px;
-      margin-bottom: 8px;
-      color: var(--ink);
-    }
+    .media-box h2 { font-size: 21px; margin-bottom: 8px; color: var(--ink); }
     .btn {
       display: inline-block;
       margin-top: 12px;
+      margin-inline: 4px;
       padding: 11px 20px;
       border-radius: 999px;
       background: var(--accent);
@@ -208,45 +200,53 @@
       font-weight: 600;
       position: relative;
       z-index: 55;
+      border: 0;
+      cursor: pointer;
     }
     .final-note {
-      margin-bottom: 42px;
       background: linear-gradient(180deg, #fff 0%, #fdf5f7 100%);
       transition: box-shadow 0.5s ease;
     }
-    .final-note.glow {
-      box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.8), 0 14px 36px rgba(255, 209, 102, 0.35);
-    }
+    .final-note.glow { box-shadow: inset 0 0 0 2px rgba(255, 209, 102, 0.85); }
 
-    /* Secret lucky petal toast */
-    #secret-toast {
-      display: none;
+    /* Mini floating player that stays active while scrolling photos */
+    .mini-player {
       position: fixed;
-      bottom: 22px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(390px, 90vw);
-      z-index: 60;
-      background: #2b141c;
+      width: min(402px, 94vw);
+      z-index: 58;
+      background: rgba(43, 20, 28, 0.96);
       color: #fbf6f0;
-      padding: 15px 17px;
+      border: 1px solid rgba(255, 209, 102, 0.4);
       border-radius: 18px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
-      border: 1px solid rgba(255, 209, 102, 0.65);
-      font-size: 14px;
-      line-height: 1.65;
-      text-align: center;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(8px);
     }
-    #secret-close {
-      margin-top: 10px;
-      padding: 6px 16px;
+    .mini-play {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
       border: 0;
-      border-radius: 999px;
       background: #ffd166;
       color: #2b141c;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+      flex-shrink: 0;
     }
+    .mini-meta { flex: 1; min-width: 0; }
+    .mini-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-sub { font-size: 11px; color: #f3dbe2; margin-top: 2px; }
+    .mini-bar { width: 100%; height: 4px; background: rgba(255,255,255,.18); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .mini-fill { height: 100%; width: 0%; background: #ffd166; transition: width 0.25s linear; }
+
+    #secret-toast { display: none; position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); width: min(390px, 90vw); z-index: 65; background: #2b141c; color: #fbf6f0; padding: 15px 17px; border-radius: 18px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42); border: 1px solid rgba(255, 209, 102, 0.65); font-size: 14px; line-height: 1.65; text-align: center; }
+    #secret-close { margin-top: 10px; padding: 6px 16px; border: 0; border-radius: 999px; background: #ffd166; color: #2b141c; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -260,7 +260,7 @@
       </div>
       <div class="kicker">PRIVATE KEEPSAKE</div>
       <h1>Happy New Year</h1>
-      <p>Every photo gets its own page, and every page holds a piece of my heart. Catch glowing golden petals for surprises ✨</p>
+      <p>Every photo flows into the next, holding a piece of my heart. Catch glowing golden petals for surprises ✨</p>
     </header>
 
     <section id="pages"></section>
@@ -268,14 +268,26 @@
     <section class="media-box" data-stage="white">
       <div class="page-num"><span>Music Page</span></div>
       <h2>Perfect — Ed Sheeran</h2>
-      <p class="caption">Every moment with you feels like home, and every song sounds sweeter when I picture you ❤️</p>
-      <a class="btn" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener">Play on YouTube ▶</a>
+      <p class="caption">Use the in-page player below to keep listening while scrolling, or open YouTube if no local audio file is set.</p>
+      <button class="btn" id="box-play-btn" type="button">Play In-Page ▶</button>
+      <a class="btn" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener">Open on YouTube</a>
     </section>
 
     <section class="final-note" id="final-note" data-stage="white">
       <div class="page-num"><span>Closing Note</span></div>
       <p class="caption">Happy New Year to my favorite person. Here’s to another year of memories together.</p>
     </section>
+
+    <div class="mini-player" aria-label="In-page music player">
+      <button class="mini-play" id="mini-play" type="button" aria-label="Play or pause">▶</button>
+      <div class="mini-meta">
+        <div class="mini-title">Perfect — Ed Sheeran</div>
+        <div class="mini-sub" id="mini-status">Ready (add direct MP3 URL or open YouTube)</div>
+        <div class="mini-bar"><div class="mini-fill" id="mini-fill"></div></div>
+      </div>
+    </div>
+
+    <audio id="bg-audio" preload="none"></audio>
 
     <div id="secret-toast" role="status" aria-live="polite">
       <div id="secret-text">✨ You caught a lucky petal!</div>
@@ -284,6 +296,9 @@
   </main>
 
   <script>
+    // Put your direct MP3/OGG URL here (e.g. "./perfect.mp3" uploaded next to index.html)
+    const AUDIO_SRC = "";
+
     const photos = [
       { stage: "red",    text: "From the very first look, you turned ordinary days into something I never wanted to end.", whisper: "Secret #1: My heart skipped the second I knew this year had you.", src: "https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" },
       { stage: "red",    text: "Every second with you feels rare—like a memory my heart saved in gold.", whisper: "Secret #2: I still replay this moment whenever I miss you.", src: "https://i.ibb.co/20JPmcVt/file-00000000e5d89210ba41f11abab79486.png" },
@@ -302,13 +317,15 @@
       article.className = "page";
       article.dataset.stage = p.stage;
       article.innerHTML = `
-        <div class="page-num">
-          <span>Page ${i + 1} of ${photos.length}</span>
-          <button class="secret-btn" type="button" data-whisper="w-${i}">Unlock note ✉️</button>
-        </div>
         <img src="${p.src}" alt="Memory ${i + 1}" loading="lazy" />
-        <p class="caption">${p.text}</p>
-        <div class="whisper" id="w-${i}">${p.whisper}</div>
+        <div class="page-caption-wrap">
+          <div class="page-num">
+            <span>Page ${i + 1} of ${photos.length}</span>
+            <button class="secret-btn" type="button" data-whisper="w-${i}">Unlock note ✉️</button>
+          </div>
+          <p class="caption">${p.text}</p>
+          <div class="whisper" id="w-${i}">${p.whisper}</div>
+        </div>
       `;
       pagesContainer.appendChild(article);
     });
@@ -323,6 +340,48 @@
       });
     });
 
+    // In-page audio controller
+    const audio = document.getElementById("bg-audio");
+    const miniPlay = document.getElementById("mini-play");
+    const boxPlay = document.getElementById("box-play-btn");
+    const miniStatus = document.getElementById("mini-status");
+    const miniFill = document.getElementById("mini-fill");
+
+    if (AUDIO_SRC) {
+      audio.src = AUDIO_SRC;
+      audio.loop = true;
+    }
+
+    async function toggleAudio() {
+      if (!AUDIO_SRC) {
+        miniStatus.textContent = "No MP3 linked — use Open on YouTube";
+        window.open("https://www.youtube.com/watch?v=2Vv-BfVoq4g", "_blank", "noopener");
+        return;
+      }
+      if (audio.paused) {
+        try {
+          await audio.play();
+          miniPlay.textContent = "❚❚";
+          boxPlay.textContent = "Pause In-Page ❚❚";
+          miniStatus.textContent = "Playing while you scroll";
+        } catch {
+          miniStatus.textContent = "Tap again to allow playback";
+        }
+      } else {
+        audio.pause();
+        miniPlay.textContent = "▶";
+        boxPlay.textContent = "Play In-Page ▶";
+        miniStatus.textContent = "Paused";
+      }
+    }
+
+    miniPlay.addEventListener("click", toggleAudio);
+    boxPlay.addEventListener("click", toggleAudio);
+    audio.addEventListener("timeupdate", () => {
+      if (!audio.duration) return;
+      miniFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+    });
+
     const roseSvg = (fill, stroke) => `
       <svg viewBox="0 0 64 64" aria-hidden="true">
         <path d="M32 6c9 5 16 14 16 25 0 13-7 23-16 27-9-4-16-14-16-27C16 20 23 11 32 6z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
@@ -331,36 +390,9 @@
     `;
 
     const stageConfig = {
-      red: {
-        emoji: "🌹",
-        label: "Stage 1 — Red Roses",
-        svg: roseSvg("#c9184a", "#7f1d2d"),
-        duration: 6400,
-        interval: 380,
-        drift: 18,
-        rot: 150,
-        bg: "rgba(127, 29, 45, 0.92)"
-      },
-      yellow: {
-        emoji: "🌼",
-        label: "Stage 2 — Yellow Roses",
-        svg: roseSvg("#f4b400", "#a66b00"),
-        duration: 5000,
-        interval: 310,
-        drift: 42,
-        rot: 260,
-        bg: "rgba(146, 102, 12, 0.94)"
-      },
-      white: {
-        emoji: "🤍",
-        label: "Stage 3 — White Roses",
-        svg: roseSvg("#fffdf9", "#c8b8be"),
-        duration: 8200,
-        interval: 520,
-        drift: -22,
-        rot: 110,
-        bg: "rgba(65, 58, 66, 0.92)"
-      }
+      red:    { emoji: "🌹", label: "Stage 1 — Red Roses",    svg: roseSvg("#c9184a", "#7f1d2d"), duration: 6400, interval: 380, drift: 18,  rot: 150, bg: "rgba(127, 29, 45, 0.92)" },
+      yellow: { emoji: "🌼", label: "Stage 2 — Yellow Roses", svg: roseSvg("#f4b400", "#a66b00"), duration: 5000, interval: 310, drift: 42,  rot: 260, bg: "rgba(146, 102, 12, 0.94)" },
+      white:  { emoji: "🤍", label: "Stage 3 — White Roses",  svg: roseSvg("#fffdf9", "#c8b8be"), duration: 8200, interval: 520, drift: -22, rot: 110, bg: "rgba(65, 58, 66, 0.92)" }
     };
 
     let currentStage = "red";
@@ -399,9 +431,7 @@
 
     const toast = document.getElementById("secret-toast");
     const toastText = document.getElementById("secret-text");
-    document.getElementById("secret-close").addEventListener("click", () => {
-      toast.style.display = "none";
-    });
+    document.getElementById("secret-close").addEventListener("click", () => { toast.style.display = "none"; });
 
     function spawnPetal(forceLucky = false) {
       const cfg = stageConfig[currentStage];
