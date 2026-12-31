@@ -31,7 +31,8 @@
       min-height: 100vh;
       position: relative;
       box-shadow: 0 20px 60px rgba(0,0,0,.45);
-      padding-bottom: 84px;
+      padding-bottom: 92px;
+      perspective: 1400px;
     }
 
     /* Falling petals layer IN FRONT of photos & cards */
@@ -114,7 +115,7 @@
     .hero h1 { font-size: 33px; margin-bottom: 10px; }
     .hero p { color: #f6e7ec; font-size: 15px; line-height: 1.65; }
 
-    /* Seamless connected photo stream (zero gaps between photos) */
+    /* Seamless vertical photo stream with vertical book-page flip effect */
     #pages {
       display: flex;
       flex-direction: column;
@@ -131,6 +132,28 @@
       border: 0;
       border-radius: 0;
       box-shadow: none;
+      position: relative;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: transform 0.16s ease-out, opacity 0.16s ease-out;
+    }
+    /* Paper crease & shadow along the top edge as each page flips down */
+    .page::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 44px;
+      pointer-events: none;
+      z-index: 12;
+      background: linear-gradient(
+        180deg,
+        rgba(29, 13, 19, calc(0.08 + var(--fold, 0) * 0.34)) 0%,
+        rgba(255, 255, 255, calc(var(--fold, 0) * 0.16)) 24%,
+        rgba(29, 13, 19, 0) 100%
+      );
     }
     .page img {
       width: 100%;
@@ -144,6 +167,7 @@
     .page-caption-wrap {
       padding: 14px 18px 16px;
       background: #fff;
+      border-bottom: 1px solid rgba(127, 29, 45, 0.08);
     }
     .page-num {
       font-size: 11.5px;
@@ -260,7 +284,7 @@
       </div>
       <div class="kicker">PRIVATE KEEPSAKE</div>
       <h1>Happy New Year</h1>
-      <p>Every photo flows into the next, holding a piece of my heart. Catch glowing golden petals for surprises ✨</p>
+      <p>Every photo flows into the next like turning pages, holding a piece of my heart. Catch glowing golden petals for surprises ✨</p>
     </header>
 
     <section id="pages"></section>
@@ -296,7 +320,6 @@
   </main>
 
   <script>
-    // Local MP3 next to index.html
     const AUDIO_SRC = "./perfect.mp3";
 
     const photos = [
@@ -329,6 +352,51 @@
       `;
       pagesContainer.appendChild(article);
     });
+
+    // Vertical book-page flip effect driven by normal scrolling
+    const pageEls = Array.from(document.querySelectorAll("#pages .page"));
+    let flipRaf = null;
+
+    function updatePageFlips() {
+      const vh = window.innerHeight || 800;
+      pageEls.forEach((page) => {
+        const rect = page.getBoundingClientRect();
+        // Progress: -1 when entering from bottom, 0 near top/center, +1 as it folds up past top
+        let fold = 0;
+        let rotateX = 0;
+        let scale = 1;
+        let opacity = 1;
+
+        if (rect.top < vh * 0.25 && rect.bottom > 0) {
+          const pastTop = Math.max(0, (vh * 0.25 - rect.top) / Math.max(180, rect.height * 0.55));
+          fold = Math.min(1, pastTop);
+          rotateX = fold * 14;
+          scale = 1 - fold * 0.035;
+          opacity = 1 - fold * 0.14;
+        } else if (rect.top >= vh * 0.88) {
+          const enter = Math.min(1, (rect.top - vh * 0.88) / (vh * 0.25));
+          fold = enter * 0.5;
+          rotateX = -enter * 8;
+          scale = 1 - enter * 0.02;
+          opacity = 1 - enter * 0.1;
+        }
+
+        page.style.setProperty("--fold", fold.toFixed(3));
+        page.style.transform = `rotateX(${rotateX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        page.style.opacity = opacity.toFixed(3);
+      });
+      flipRaf = null;
+    }
+
+    function scheduleFlipUpdate() {
+      if (!flipRaf) {
+        flipRaf = requestAnimationFrame(updatePageFlips);
+      }
+    }
+
+    window.addEventListener("scroll", scheduleFlipUpdate, { passive: true });
+    window.addEventListener("resize", scheduleFlipUpdate, { passive: true });
+    updatePageFlips();
 
     document.querySelectorAll(".secret-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -382,7 +450,6 @@
       }
     }
 
-    // Attempt autoplay on load, then unlock on first touch/scroll gesture
     window.addEventListener("load", startAudioIfPossible);
     ["pointerdown", "touchstart", "scroll"].forEach((ev) => {
       window.addEventListener(ev, startAudioIfPossible, { once: true, passive: true });
