@@ -84,8 +84,26 @@
 
   /* Song Card */
   .song-box {
-    background: #231119; color: #fff; border-radius: 18px;
-    padding: 20px; margin-top: 16px; text-align: center;
+    position: relative;
+    background: url("https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png") center/cover no-repeat;
+    color: #fff;
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 16px;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: 0 16px 34px rgba(0,0,0,.28);
+  }
+  .song-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(24,10,16,.62), rgba(24,10,16,.88));
+    z-index: 0;
+  }
+  .song-box > * {
+    position: relative;
+    z-index: 1;
   }
   .player-wrap {
     position: relative;
@@ -94,7 +112,8 @@
     border-radius: 12px;
     overflow: hidden;
     margin-bottom: 14px;
-    background: #12080d;
+    background: rgba(18,8,13,.75);
+    border: 1px solid rgba(255,255,255,.18);
   }
   .player-wrap iframe {
     width: 100%;
@@ -114,7 +133,7 @@
     color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 999px; font-weight: bold; font-size: 13px;
   }
   .song-link.secondary {
-    background: rgba(255,255,255,.14);
+    background: rgba(255,255,255,.18);
   }
 
   /* Final Note */
@@ -244,7 +263,7 @@
           allowfullscreen></iframe>
       </div>
       <div><strong>Last Christmas — Wham!</strong></div>
-      <div style="font-size:13px;opacity:.8;margin-top:4px;">Plays inside this page when you open it</div>
+      <div style="font-size:13px;opacity:.85;margin-top:4px;">Plays inside this page when you open it</div>
       <div class="song-actions">
         <a class="song-link" href="https://www.youtube.com/watch?v=E8gmARGvPlI" target="_blank" rel="noopener">OPEN ON YOUTUBE</a>
         <a class="song-link secondary" href="https://music.youtube.com/watch?v=E8gmARGvPlI" target="_blank" rel="noopener">YOUTUBE MUSIC</a>
