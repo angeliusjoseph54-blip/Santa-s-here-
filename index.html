@@ -322,15 +322,25 @@
   <script>
     const AUDIO_SRC = "./perfect.mp3";
 
-    const photos = [
-      { text: "From the very first look, you turned ordinary days into something I never wanted to end.", whisper: "Secret #1: My heart skipped the second I knew this year had you.", src: "https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" },
-      { text: "Every second with you feels rare—like a memory my heart saved in gold.", whisper: "Secret #2: I still replay this moment whenever I miss you.", src: "https://i.ibb.co/20JPmcVt/file-00000000e5d89210ba41f11abab79486.png" },
-      { text: "Your smile is still the easiest way to quiet every storm inside me.", whisper: "Secret #3: One laugh from you beats every plan I ever made.", src: "https://i.ibb.co/TMKfsvxR/file-00000000ae409210895362066ff226ac.png" },
-      { text: "No matter where the road goes, my favorite destination is right next to you.", whisper: "Secret #4: Every detour was worth it for this view.", src: "https://i.ibb.co/0pQCj8zp/file-00000000b2c09210a6ed4b28406ec541.png" },
-      { text: "In a noisy world, being close to you is the calmest peace I know.", whisper: "Secret #5: You are my favorite safe place.", src: "https://i.ibb.co/Z61MQk09/Snapchat-1032778956.jpg" },
-      { text: "Out of everything I’ve seen this year, you are still my favorite view.", whisper: "Secret #6: No filter ever needed.", src: "https://i.ibb.co/rKNDhPC8/Snapchat-1949011620.jpg" },
-      { text: "Walking into the new year with you in my heart is already my greatest wish.", whisper: "Secret #7: Here’s to every sunrise ahead of us.", src: "https://i.ibb.co/0Vn2hmSd/Snapchat-1702303352.jpg" }
+    const originalPhotos = [
+      { text: "From the very first look, you turned ordinary days into something I never wanted to end.", whisper: "My heart skipped the second I knew this year had you.", src: "https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" },
+      { text: "Every second with you feels rare—like a memory my heart saved in gold.", whisper: "I still replay this moment whenever I miss you.", src: "https://i.ibb.co/20JPmcVt/file-00000000e5d89210ba41f11abab79486.png" },
+      { text: "Your smile is still the easiest way to quiet every storm inside me.", whisper: "One laugh from you beats every plan I ever made.", src: "https://i.ibb.co/TMKfsvxR/file-00000000ae409210895362066ff226ac.png" },
+      { text: "No matter where the road goes, my favorite destination is right next to you.", whisper: "Every detour was worth it for this view.", src: "https://i.ibb.co/0pQCj8zp/file-00000000b2c09210a6ed4b28406ec541.png" },
+      { text: "In a noisy world, being close to you is the calmest peace I know.", whisper: "You are my favorite safe place.", src: "https://i.ibb.co/Z61MQk09/Snapchat-1032778956.jpg" },
+      { text: "Out of everything I’ve seen this year, you are still my favorite view.", whisper: "No filter ever needed.", src: "https://i.ibb.co/rKNDhPC8/Snapchat-1949011620.jpg" },
+      { text: "Walking into the new year with you in my heart is already my greatest wish.", whisper: "Here’s to every sunrise ahead of us.", src: "https://i.ibb.co/0Vn2hmSd/Snapchat-1702303352.jpg" }
     ];
+
+    // New order: [6, 3, 5, 1, 4, 2, 7] (1-based)
+    const order = [6, 3, 5, 1, 4, 2, 7];
+    const photos = order.map((n, idx) => {
+      const base = originalPhotos[n - 1];
+      return {
+        ...base,
+        whisper: `Secret #${idx + 1}: ${base.whisper}`
+      };
+    });
 
     const pagesContainer = document.getElementById("pages");
     photos.forEach((p, i) => {
