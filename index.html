@@ -1,312 +1,303 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy New Year ❤️</title>
-<style>
-  :root {
-    --bg: #1b0d14;
-    --paper: #fff8f3;
-    --crimson: #8f1d2c;
-    --rose: #d95b78;
-    --ink: #2b1820;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: radial-gradient(circle at top, #3b1526, var(--bg));
-    font-family: Georgia, "Times New Roman", serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    color: var(--ink);
-  }
-  .book {
-    width: 100%;
-    max-width: 430px;
-    min-height: 670px;
-    background: var(--paper);
-    border-radius: 22px;
-    box-shadow: 0 24px 60px rgba(0,0,0,.45);
-    padding: 26px 22px 84px;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(143,29,44,.15);
-  }
-  .page { display: none; animation: fadeIn .35s ease; }
-  .page.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-  /* Cover */
-  .seal {
-    width: 74px; height: 74px; margin: 56px auto 18px;
-    border-radius: 50%; background: var(--crimson); color: #ffe9ee;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 32px; box-shadow: 0 10px 24px rgba(143,29,44,.35);
-  }
-  .center { text-align: center; }
-  h1 { color: var(--crimson); margin: 10px 0 8px; font-size: 30px; }
-  .sub { color: #6e4754; font-size: 15px; line-height: 1.7; }
-  .open-btn {
-    margin-top: 28px; background: var(--crimson); color: #fff;
-    border: 0; border-radius: 999px; padding: 14px 32px; font-size: 16px; cursor: pointer;
-  }
-
-  /* Photo Pages */
-  .tag { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); font-weight: bold; }
-  h2 { color: var(--crimson); margin: 6px 0 14px; font-size: 23px; }
-  .polaroid {
-    background: #fff;
-    padding: 12px 12px 22px;
-    border-radius: 14px;
-    box-shadow: 0 14px 30px rgba(0,0,0,.14);
-    margin-top: 8px;
-  }
-  .polaroid img {
-    width: 100%;
-    height: 330px;
-    object-fit: cover;
-    border-radius: 10px;
-    display: block;
-  }
-  .quote {
-    margin-top: 18px;
-    font-size: 18px;
-    line-height: 1.75;
-    color: var(--crimson);
-    text-align: center;
-    font-style: italic;
-  }
-
-  /* Song Card */
-  .song-box {
-    position: relative;
-    background: url("https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png") center/cover no-repeat;
-    color: #fff;
-    border-radius: 18px;
-    padding: 20px;
-    margin-top: 16px;
-    text-align: center;
-    overflow: hidden;
-    box-shadow: 0 16px 34px rgba(0,0,0,.28);
-  }
-  .song-box::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(24,10,16,.62), rgba(24,10,16,.88));
-    z-index: 0;
-  }
-  .song-box > * {
-    position: relative;
-    z-index: 1;
-  }
-  .player-wrap {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 14px;
-    background: rgba(18,8,13,.75);
-    border: 1px solid rgba(255,255,255,.18);
-  }
-  .player-wrap iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-  }
-  .song-actions {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 14px;
-  }
-  .song-link {
-    display: inline-block; background: var(--rose);
-    color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 999px; font-weight: bold; font-size: 13px;
-  }
-  .song-link.secondary {
-    background: rgba(255,255,255,.18);
-  }
-
-  /* Final Note */
-  .quote-card {
-    margin-top: 24px; padding: 24px; border-radius: 16px;
-    background: #fceef2; border-left: 4px solid var(--crimson);
-  }
-  .quote-card p { font-size: 19px; line-height: 1.75; color: var(--crimson); margin: 0 0 14px; }
-
-  /* Nav */
-  .nav {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 14px 20px; background: rgba(255,248,243,.96); border-top: 1px solid rgba(143,29,44,.12);
-  }
-  .nav button {
-    background: var(--crimson); color: #fff; border: 0;
-    border-radius: 10px; padding: 10px 18px; font-size: 14px; cursor: pointer;
-  }
-  .nav button:disabled { opacity: .35; cursor: default; }
-  .dots { font-size: 13px; color: #6e4754; }
-</style>
-</head>
-<body>
-
-<div class="book">
-  <!-- 1: Cover -->
-  <section class="page active center">
-    <div class="seal">❤️</div>
-    <div class="tag">Private Keepsake</div>
-    <h1>Happy New Year</h1>
-    <p class="sub">Every photo gets its own page,<br>and every page holds a piece of my heart.</p>
-    <button class="open-btn" onclick="go(1)">Open It ✨</button>
-  </section>
-
-  <!-- 2: Photo 1 -->
-  <section class="page">
-    <div class="tag">Memory 01</div>
-    <h2>Where It All Starts</h2>
-    <div class="polaroid">
-      <img src="https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" alt="Memory 1">
-    </div>
-    <p class="quote">“Out of every beginning I’ve ever known, choosing you is still the bravest and softest thing I did.”</p>
-  </section>
-
-  <!-- 3: Photo 2 -->
-  <section class="page">
-    <div class="tag">Memory 02</div>
-    <h2>My Favorite View</h2>
-    <div class="polaroid">
-      <img src="https://i.ibb.co/20JPmcVt/file-00000000e5d89210ba41f11abab79486.png" alt="Memory 2">
-    </div>
-    <p class="quote">“Even if the whole world went quiet, looking at you would still feel like my favorite song.”</p>
-  </section>
-
-  <!-- 4: Photo 3 -->
-  <section class="page">
-    <div class="tag">Memory 03</div>
-    <h2>Stillness With You</h2>
-    <div class="polaroid">
-      <img src="https://i.ibb.co/TMKfsvxR/file-00000000ae409210895362066ff226ac.png" alt="Memory 3">
-    </div>
-    <p class="quote">“You aren’t just the person I love; you’re the place my mind finally rests.”</p>
-  </section>
-
-  <!-- 5: Photo 4 -->
-  <section class="page">
-    <div class="tag">Memory 04</div>
-    <h2>Soft Light</h2>
-    <div class="polaroid">
-      <img src="https://i.ibb.co/0Vn2hmSd/Snapchat-1702303352.jpg" alt="Memory 4">
-    </div>
-    <p class="quote">“Every year changes the calendar, yet somehow every good memory still has your name on it.”</p>
-  </section>
-
-  <!-- 6: Photo 5 -->
-  <section class="page">
-    <div class="tag">Memory 05</div>
-    <h2>Always Yours</h2>
-    <div class="polaroid">
-      <img src="https://i.ibb.co/tTy8FS7j/Snapchat-2012574190.jpg" alt="Memory 5">
-    </div>
-    <p class="quote">“If I had to live this year a hundred times, I’d still reach for your hand first.”</p>
-  </section>
-
-  <!-- 7: Photo 6 -->
-  <section class="page">
-    <div class="tag">Memory 06</div>
-    <h2>Closer Than Yesterday</h2>
-    <div class="polaroid">
-      <img src="https://i.ibb.co/0pQCj8zp/file-00000000b2c09210a6ed4b28406ec541.png" alt="Memory 6">
-    </div>
-    <p class="quote">“Some moments don’t need a caption; just having you in the frame already makes it enough.”</p>
-  </section>
-
-  <!-- 8: Photo 7 -->
-  <section class="page">
-    <div class="tag">Memory 07</div>
-    <h2>My Quiet Miracle</h2>
-    <div class="polaroid">
-      <img src="https://i.ibb.co/Z61MQk09/Snapchat-1032778956.jpg" alt="Memory 7">
-    </div>
-    <p class="quote">“In every season that passes, the best part of my day is still realizing I get to love you.”</p>
-  </section>
-
-  <!-- 9: Photo 8 -->
-  <section class="page">
-    <div class="tag">Memory 08</div>
-    <h2>Written In Us</h2>
-    <div class="polaroid">
-      <img src="https://i.ibb.co/rKNDhPC8/Snapchat-1949011620.jpg" alt="Memory 8">
-    </div>
-    <p class="quote">“Every glance with you feels like a promise I never need to say out loud.”</p>
-  </section>
-
-  <!-- 10: Song Card -->
-  <section class="page">
-    <div class="tag">Our Soundtrack</div>
-    <h2>Press Play For Us</h2>
-    <div class="song-box">
-      <div class="player-wrap">
-        <iframe
-          id="songFrame"
-          data-src="https://www.youtube-nocookie.com/embed/E8gmARGvPlI?rel=0&playsinline=1"
-          title="Last Christmas - Wham!"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
-      </div>
-      <div><strong>Last Christmas — Wham!</strong></div>
-      <div style="font-size:13px;opacity:.85;margin-top:4px;">Plays inside this page when you open it</div>
-      <div class="song-actions">
-        <a class="song-link" href="https://www.youtube.com/watch?v=E8gmARGvPlI" target="_blank" rel="noopener">OPEN ON YOUTUBE</a>
-        <a class="song-link secondary" href="https://music.youtube.com/watch?v=E8gmARGvPlI" target="_blank" rel="noopener">YOUTUBE MUSIC</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11: Final Note -->
-  <section class="page">
-    <div class="tag">Final Note</div>
-    <h2>No Map Needed</h2>
-    <div class="quote-card">
-      <p>“Do you have a map? Because even in a crowded room, my eyes still lose their way back to you.”</p>
-      <div class="sub">Happy new year to my favorite chapter. ❤️</div>
-    </div>
-  </section>
-
-  <div class="nav">
-    <button id="prevBtn" onclick="go(current - 1)" disabled>Prev</button>
-    <span class="dots" id="counter">1 / 11</span>
-    <button id="nextBtn" onclick="go(current + 1)">Next</button>
-  </div>
-</div>
-
-<script>
-  const pages = document.querySelectorAll('.page');
-  const songFrame = document.getElementById('songFrame');
-  let current = 0;
-
-  function go(index) {
-    if (index < 0 || index >= pages.length) return;
-    pages[current].classList.remove('active');
-    current = index;
-    pages[current].classList.add('active');
-
-    if (current === 9 && !songFrame.src) {
-      songFrame.src = songFrame.dataset.src;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year ❤️</title>
+  <meta property="og:title" content="Happy New Year ❤️" />
+  <meta property="og:description" content="ذكرياتنا وأغنيتنا في صفحة واحدة" />
+  <style>
+    :root {
+      --bg: #1d0d13;
+      --card: #fbf6f0;
+      --ink: #2b141c;
+      --accent: #7f1d2d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .phone {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
     }
 
-    document.getElementById('counter').textContent = `${current + 1} / ${pages.length}`;
-    document.getElementById('prevBtn').disabled = current === 0;
-    document.getElementById('nextBtn').disabled = current === pages.length - 1;
-  }
-</script>
+    /* طبقة الورد المتحرك */
+    #petals-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+    .petal {
+      position: absolute;
+      top: -44px;
+      opacity: 0.92;
+      will-change: transform, opacity;
+      animation: fall linear forwards;
+    }
+    .petal svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,.16));
+    }
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -44px, 0) rotate(0deg) scale(0.95);
+        opacity: 0;
+      }
+      12% { opacity: 0.95; }
+      50% {
+        transform: translate3d(var(--drift, 20px), 52vh, 0) rotate(var(--rot, 180deg)) scale(1.06);
+      }
+      88% { opacity: 0.9; }
+      100% {
+        transform: translate3d(calc(var(--drift, 20px) * -0.6), 108vh, 0) rotate(calc(var(--rot, 180deg) * 1.9)) scale(0.92);
+        opacity: 0;
+      }
+    }
+
+    /* شريط المرحلة الحالي */
+    .stage-pill {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      margin: 0 auto 14px;
+      width: fit-content;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(127, 29, 45, 0.92);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+      transition: background 0.35s ease, transform 0.25s ease;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 54px 20px 42px;
+      background: linear-gradient(180deg, #3b111d 0%, var(--card) 100%);
+      color: #fff;
+      position: relative;
+      z-index: 10;
+    }
+    .hero h1 { font-size: 32px; margin-bottom: 10px; }
+    .hero p { color: #f6e7ec; font-size: 15px; line-height: 1.7; }
+
+    .page, .media-box, .final-note {
+      position: relative;
+      z-index: 10;
+      margin: 18px 14px;
+      padding: 20px 18px;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(43, 20, 28, 0.08);
+      border: 1px solid rgba(127, 29, 45, 0.12);
+    }
+    .page-num {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .page img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      margin-bottom: 12px;
+      background: #efe6ea;
+    }
+    .caption {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    .media-box, .final-note {
+      text-align: center;
+      margin-bottom: 24px;
+      border-color: rgba(127, 29, 45, 0.16);
+    }
+    .media-box h2 {
+      font-size: 21px;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .final-note {
+      margin-bottom: 42px;
+      background: linear-gradient(180deg, #fff 0%, #fdf5f7 100%);
+    }
+  </style>
+</head>
+<body>
+  <div id="petals-layer" aria-hidden="true"></div>
+
+  <main class="phone">
+    <header class="hero">
+      <div class="stage-pill" id="stage-pill">🌹 المرحلة 1 — ورد أحمر</div>
+      <h1>Happy New Year</h1>
+      <p>انزل لتحت وقلّب ذكرياتنا صفحة ورا صفحة</p>
+    </header>
+
+    <section id="pages"></section>
+
+    <section class="media-box" data-stage="white">
+      <div class="page-num">صفحة الأغنية</div>
+      <h2>Perfect — Ed Sheeran</h2>
+      <p class="caption">كل لحظة معاكي بتحسّسني إن الدنيا أجمل ❤️</p>
+      <a class="btn" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener">تشغيل على YouTube ▶</a>
+    </section>
+
+    <section class="final-note" data-stage="white">
+      <div class="page-num">الرسالة الأخيرة</div>
+      <p class="caption">كل سنة وإنت طيب يا أغلى الناس، ويا رب السنة الجديدة تكون كلها فرح وراحة بال.</p>
+    </section>
+  </main>
+
+  <script>
+    const photos = [
+      { stage: "red",    text: "ذكرى 1 — بداية حكايتنا", src: "PHOTO_1" },
+      { stage: "red",    text: "ذكرى 2 — لحظة ما تتنسيش", src: "PHOTO_2" },
+      { stage: "red",    text: "ذكرى 3 — ضحكة من القلب", src: "PHOTO_3" },
+      { stage: "yellow", text: "ذكرى 4 — أيام كلها نور", src: "PHOTO_4" },
+      { stage: "yellow", text: "ذكرى 5 — تفاصيل صغيرة", src: "PHOTO_5" },
+      { stage: "yellow", text: "ذكرى 6 — أحلى مشوار", src: "PHOTO_6" },
+      { stage: "white",  text: "ذكرى 7 — هدوء وأمان", src: "PHOTO_7" },
+      { stage: "white",  text: "ذكرى 8 — مكملين سوا", src: "PHOTO_8" }
+    ];
+
+    const pagesContainer = document.getElementById("pages");
+    photos.forEach((p, i) => {
+      const article = document.createElement("article");
+      article.className = "page";
+      article.dataset.stage = p.stage;
+      article.innerHTML = `
+        <div class="page-num">صفحة ${i + 1} من 8</div>
+        <img src="${p.src}" alt="${p.text}" loading="lazy" />
+        <p class="caption">${p.text}</p>
+      `;
+      pagesContainer.appendChild(article);
+    });
+
+    const roseSvg = (fill, stroke) => `
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 6c9 5 16 14 16 25 0 13-7 23-16 27-9-4-16-14-16-27C16 20 23 11 32 6z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+        <path d="M32 14c-5 7-7 15-5 25" fill="none" stroke="${stroke}" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
+      </svg>
+    `;
+
+    const stageConfig = {
+      red: {
+        emoji: "🌹",
+        label: "المرحلة 1 — ورد أحمر",
+        svg: roseSvg("#c9184a", "#7f1d2d"),
+        duration: 6400,
+        interval: 380,
+        drift: 18,
+        rot: 150,
+        bg: "rgba(127, 29, 45, 0.92)"
+      },
+      yellow: {
+        emoji: "🌼",
+        label: "المرحلة 2 — ورد أصفر",
+        svg: roseSvg("#f4b400", "#a66b00"),
+        duration: 5000,
+        interval: 310,
+        drift: 42,
+        rot: 260,
+        bg: "rgba(146, 102, 12, 0.94)"
+      },
+      white: {
+        emoji: "🤍",
+        label: "المرحلة 3 — ورد أبيض",
+        svg: roseSvg("#fffdf9", "#c8b8be"),
+        duration: 8200,
+        interval: 520,
+        drift: -22,
+        rot: 110,
+        bg: "rgba(65, 58, 66, 0.92)"
+      }
+    };
+
+    let currentStage = "red";
+    const pill = document.getElementById("stage-pill");
+    const layer = document.getElementById("petals-layer");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const next = entry.target.dataset.stage;
+          if (next && next !== currentStage) {
+            currentStage = next;
+            const cfg = stageConfig[next];
+            pill.textContent = `${cfg.emoji} ${cfg.label}`;
+            pill.style.background = cfg.bg;
+            restartSpawner();
+          }
+        }
+      });
+    }, { threshold: 0.45 });
+
+    document.querySelectorAll("[data-stage]").forEach((el) => observer.observe(el));
+
+    function spawnPetal() {
+      const cfg = stageConfig[currentStage];
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      const size = 20 + Math.random() * 14;
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size}px`;
+      petal.style.left = `${Math.random() * 90}%`;
+      const dir = Math.random() > 0.5 ? 1 : -1;
+      petal.style.setProperty("--drift", `${dir * (cfg.drift * (0.7 + Math.random() * 0.6))}px`);
+      petal.style.setProperty("--rot", `${dir * cfg.rot}deg`);
+      const dur = cfg.duration + (Math.random() * 1400 - 700);
+      petal.style.animationDuration = `${dur}ms`;
+      petal.innerHTML = cfg.svg;
+      layer.appendChild(petal);
+      setTimeout(() => petal.remove(), dur + 250);
+    }
+
+    let spawnerId = null;
+    function restartSpawner() {
+      if (spawnerId) clearInterval(spawnerId);
+      spawnPetal();
+      spawnerId = setInterval(spawnPetal, stageConfig[currentStage].interval);
+    }
+
+    restartSpawner();
+  </script>
 </body>
 </html>
