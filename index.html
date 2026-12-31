@@ -33,7 +33,7 @@
       box-shadow: 0 20px 60px rgba(0,0,0,.45);
     }
 
-    /* Falling petals layer */
+    /* Falling petals layer IN FRONT of photos & cards */
     #petals-layer {
       position: fixed;
       top: 0;
@@ -42,14 +42,14 @@
       width: 100%;
       max-width: 430px;
       height: 100vh;
-      pointer-events: auto;
+      pointer-events: none;
       overflow: hidden;
-      z-index: 20;
+      z-index: 40;
     }
     .petal {
       position: absolute;
       top: -44px;
-      opacity: 0.92;
+      opacity: 0.94;
       will-change: transform, opacity;
       animation: fall linear forwards;
       pointer-events: none;
@@ -57,13 +57,13 @@
     .petal.lucky {
       pointer-events: auto;
       cursor: pointer;
-      filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.85));
+      filter: drop-shadow(0 0 12px rgba(255, 209, 102, 0.95));
     }
     .petal svg {
       width: 100%;
       height: 100%;
       display: block;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,.16));
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,.18));
     }
     @keyframes fall {
       0% {
@@ -81,21 +81,35 @@
       }
     }
 
-    /* Stage pill */
-    .stage-pill {
+    /* Stage pill + wishes counter */
+    .topbar {
       position: sticky;
       top: 12px;
-      z-index: 35;
+      z-index: 50;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
       margin: 0 auto 14px;
-      width: fit-content;
-      padding: 7px 15px;
+      padding: 0 12px;
+    }
+    .stage-pill, .wish-pill {
+      padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(127, 29, 45, 0.92);
       color: #fff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       backdrop-filter: blur(6px);
       transition: background 0.35s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+    .stage-pill {
+      background: rgba(127, 29, 45, 0.92);
+    }
+    .wish-pill {
+      background: rgba(43, 20, 28, 0.88);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      color: #ffe39f;
     }
 
     .hero {
@@ -104,7 +118,7 @@
       background: linear-gradient(180deg, #3b111d 0%, var(--card) 100%);
       color: #fff;
       position: relative;
-      z-index: 25;
+      z-index: 10;
     }
     .kicker {
       font-size: 11px;
@@ -119,7 +133,7 @@
 
     .page, .media-box, .final-note {
       position: relative;
-      z-index: 25;
+      z-index: 10;
       margin: 18px 14px;
       padding: 20px 18px;
       background: #fff;
@@ -132,6 +146,19 @@
       color: var(--accent);
       font-weight: 700;
       margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .secret-btn {
+      border: 1px solid rgba(127, 29, 45, 0.22);
+      background: #fdf5f7;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
     }
     .page img {
       width: 100%;
@@ -146,6 +173,17 @@
       font-size: 15px;
       line-height: 1.75;
       color: var(--ink);
+    }
+    .whisper {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #fff8e7;
+      border: 1px dashed rgba(182, 124, 0, 0.45);
+      color: #5c3b00;
+      font-size: 13.5px;
+      line-height: 1.6;
     }
 
     .media-box, .final-note {
@@ -169,11 +207,15 @@
       font-size: 14px;
       font-weight: 600;
       position: relative;
-      z-index: 30;
+      z-index: 55;
     }
     .final-note {
       margin-bottom: 42px;
       background: linear-gradient(180deg, #fff 0%, #fdf5f7 100%);
+      transition: box-shadow 0.5s ease;
+    }
+    .final-note.glow {
+      box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.8), 0 14px 36px rgba(255, 209, 102, 0.35);
     }
 
     /* Secret lucky petal toast */
@@ -189,8 +231,8 @@
       color: #fbf6f0;
       padding: 15px 17px;
       border-radius: 18px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
-      border: 1px solid rgba(255, 209, 102, 0.55);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 209, 102, 0.65);
       font-size: 14px;
       line-height: 1.65;
       text-align: center;
@@ -212,23 +254,26 @@
 
   <main class="phone">
     <header class="hero">
-      <div class="stage-pill" id="stage-pill">🌹 Stage 1 — Red Roses</div>
+      <div class="topbar">
+        <div class="stage-pill" id="stage-pill">🌹 Stage 1 — Red Roses</div>
+        <div class="wish-pill" id="wish-pill">✨ Wishes: 0</div>
+      </div>
       <div class="kicker">PRIVATE KEEPSAKE</div>
       <h1>Happy New Year</h1>
-      <p>Every photo gets its own page, and every page holds a piece of my heart. Tap a glowing golden petal if you catch one ✨</p>
+      <p>Every photo gets its own page, and every page holds a piece of my heart. Catch glowing golden petals for surprises ✨</p>
     </header>
 
     <section id="pages"></section>
 
     <section class="media-box" data-stage="white">
-      <div class="page-num">Music Page</div>
+      <div class="page-num"><span>Music Page</span></div>
       <h2>Perfect — Ed Sheeran</h2>
       <p class="caption">Every moment with you feels like home, and every song sounds sweeter when I picture you ❤️</p>
       <a class="btn" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener">Play on YouTube ▶</a>
     </section>
 
-    <section class="final-note" data-stage="white">
-      <div class="page-num">Closing Note</div>
+    <section class="final-note" id="final-note" data-stage="white">
+      <div class="page-num"><span>Closing Note</span></div>
       <p class="caption">Happy New Year to my favorite person. Here’s to another year of memories together.</p>
     </section>
 
@@ -240,15 +285,15 @@
 
   <script>
     const photos = [
-      { stage: "red",    text: "From the very first look, you turned ordinary days into something I never wanted to end.", src: "https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" },
-      { stage: "red",    text: "Every second with you feels rare—like a memory my heart saved in gold.", src: "https://i.ibb.co/20JPmcVt/file-00000000e5d89210ba41f11abab79486.png" },
-      { stage: "red",    text: "Your smile is still the easiest way to quiet every storm inside me.", src: "https://i.ibb.co/TMKfsvxR/file-00000000ae409210895362066ff226ac.png" },
-      { stage: "yellow", text: "Golden days, warm laughs, and a feeling that stays long after the moment passes.", src: "https://i.ibb.co/gZ3wHN78/IMG-20261027-WA0068.jpg" },
-      { stage: "yellow", text: "It’s always the tiny details with you that end up meaning the whole world.", src: "https://i.ibb.co/tTy8FS7j/Snapchat-2012574190.jpg" },
-      { stage: "yellow", text: "No matter where the road goes, my favorite destination is right next to you.", src: "https://i.ibb.co/0pQCj8zp/file-00000000b2c09210a6ed4b28406ec541.png" },
-      { stage: "white",  text: "In a noisy world, being close to you is the calmest peace I know.", src: "https://i.ibb.co/Z61MQk09/Snapchat-1032778956.jpg" },
-      { stage: "white",  text: "Out of everything I’ve seen this year, you are still my favorite view.", src: "https://i.ibb.co/rKNDhPC8/Snapchat-1949011620.jpg" },
-      { stage: "white",  text: "Walking into the new year with you in my heart is already my greatest wish.", src: "https://i.ibb.co/0Vn2hmSd/Snapchat-1702303352.jpg" }
+      { stage: "red",    text: "From the very first look, you turned ordinary days into something I never wanted to end.", whisper: "Secret #1: My heart skipped the second I knew this year had you.", src: "https://i.ibb.co/RkW5xSRN/file-0000000028e89210a24e583ee1312fc3.png" },
+      { stage: "red",    text: "Every second with you feels rare—like a memory my heart saved in gold.", whisper: "Secret #2: I still replay this moment whenever I miss you.", src: "https://i.ibb.co/20JPmcVt/file-00000000e5d89210ba41f11abab79486.png" },
+      { stage: "red",    text: "Your smile is still the easiest way to quiet every storm inside me.", whisper: "Secret #3: One laugh from you beats every plan I ever made.", src: "https://i.ibb.co/TMKfsvxR/file-00000000ae409210895362066ff226ac.png" },
+      { stage: "yellow", text: "Golden days, warm laughs, and a feeling that stays long after the moment passes.", whisper: "Secret #4: Sunlight always looks warmer next to you.", src: "https://i.ibb.co/gZ3wHN78/IMG-20261027-WA0068.jpg" },
+      { stage: "yellow", text: "It’s always the tiny details with you that end up meaning the whole world.", whisper: "Secret #5: You make even silence feel like a conversation.", src: "https://i.ibb.co/tTy8FS7j/Snapchat-2012574190.jpg" },
+      { stage: "yellow", text: "No matter where the road goes, my favorite destination is right next to you.", whisper: "Secret #6: Every detour was worth it for this view.", src: "https://i.ibb.co/0pQCj8zp/file-00000000b2c09210a6ed4b28406ec541.png" },
+      { stage: "white",  text: "In a noisy world, being close to you is the calmest peace I know.", whisper: "Secret #7: You are my favorite safe place.", src: "https://i.ibb.co/Z61MQk09/Snapchat-1032778956.jpg" },
+      { stage: "white",  text: "Out of everything I’ve seen this year, you are still my favorite view.", whisper: "Secret #8: No filter ever needed.", src: "https://i.ibb.co/rKNDhPC8/Snapchat-1949011620.jpg" },
+      { stage: "white",  text: "Walking into the new year with you in my heart is already my greatest wish.", whisper: "Secret #9: Here’s to every sunrise ahead of us.", src: "https://i.ibb.co/0Vn2hmSd/Snapchat-1702303352.jpg" }
     ];
 
     const pagesContainer = document.getElementById("pages");
@@ -257,11 +302,25 @@
       article.className = "page";
       article.dataset.stage = p.stage;
       article.innerHTML = `
-        <div class="page-num">Page ${i + 1} of ${photos.length}</div>
+        <div class="page-num">
+          <span>Page ${i + 1} of ${photos.length}</span>
+          <button class="secret-btn" type="button" data-whisper="w-${i}">Unlock note ✉️</button>
+        </div>
         <img src="${p.src}" alt="Memory ${i + 1}" loading="lazy" />
         <p class="caption">${p.text}</p>
+        <div class="whisper" id="w-${i}">${p.whisper}</div>
       `;
       pagesContainer.appendChild(article);
+    });
+
+    document.querySelectorAll(".secret-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const box = document.getElementById(btn.dataset.whisper);
+        const open = box.style.display === "block";
+        box.style.display = open ? "none" : "block";
+        btn.textContent = open ? "Unlock note ✉️" : "Hide note ✨";
+        if (!open) burstPetals(8);
+      });
     });
 
     const roseSvg = (fill, stroke) => `
@@ -305,7 +364,9 @@
     };
 
     let currentStage = "red";
+    let wishesCount = 0;
     const pill = document.getElementById("stage-pill");
+    const wishPill = document.getElementById("wish-pill");
     const layer = document.getElementById("petals-layer");
 
     const observer = new IntersectionObserver((entries) => {
@@ -328,7 +389,10 @@
     const secretNotes = [
       "✨ Lucky petal #1: Every year feels brighter just because you’re in it.",
       "🌹 Lucky petal #2: My first wish for the new year is still your happiness.",
-      "🤍 Lucky petal #3: If I had to choose all over again, I’d still choose you."
+      "🤍 Lucky petal #3: If I had to choose all over again, I’d still choose you.",
+      "💛 Lucky petal #4: Keep that spark—it’s my favorite light.",
+      "🥂 Lucky petal #5: May every month bring you closer to what you love.",
+      "❤️ Lucky petal #6: Always yours in every season."
     ];
     let secretIdx = 0;
     let petalCounter = 0;
@@ -345,9 +409,9 @@
       petal.className = "petal";
 
       petalCounter++;
-      const isLucky = forceLucky || petalCounter % 14 === 0;
+      const isLucky = forceLucky || petalCounter % 12 === 0;
 
-      const size = isLucky ? 34 : 20 + Math.random() * 14;
+      const size = isLucky ? 36 : 20 + Math.random() * 14;
       petal.style.width = `${size}px`;
       petal.style.height = `${size}px`;
       petal.style.left = `${Math.random() * 88}%`;
@@ -364,10 +428,12 @@
         petal.innerHTML = roseSvg("#ffd166", "#b67c00");
         petal.addEventListener("click", (e) => {
           e.stopPropagation();
+          wishesCount++;
+          wishPill.textContent = `✨ Wishes: ${wishesCount}`;
           toastText.textContent = secretNotes[secretIdx % secretNotes.length];
           secretIdx++;
           toast.style.display = "block";
-          burstPetals(12);
+          burstPetals(14);
           petal.remove();
         }, { once: true });
       } else {
@@ -398,10 +464,19 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting && !musicBurstDone) {
             musicBurstDone = true;
-            burstPetals(22);
+            burstPetals(24);
           }
         });
       }, { threshold: 0.5 }).observe(musicBox);
+    }
+
+    const finalNote = document.getElementById("final-note");
+    if (finalNote) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          finalNote.classList.toggle("glow", entry.isIntersecting);
+        });
+      }, { threshold: 0.6 }).observe(finalNote);
     }
 
     restartSpawner();
